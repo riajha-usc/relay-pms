@@ -31,12 +31,23 @@ export function Badge({ tone = 'slate', children }: { tone?: Tone; children: Rea
   )
 }
 
+/** Quiet status: a colored dot beside plain text. Use in dense rows where a pill per cell is noise. */
+export function Dot({ tone = 'slate', children }: { tone?: Tone; children: ReactNode }) {
+  const v = TONE_VAR[tone]
+  return (
+    <span className="inline-flex items-center gap-1.5 text-[13px] text-label-2">
+      <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: `var(--${v}-dot)` }} />
+      {children}
+    </span>
+  )
+}
+
 export function Stat({ label, value, hint, tone }: { label: string; value: ReactNode; hint?: string; tone?: 'good' | 'bad' }) {
   return (
     <div className="rounded-md border border-separator bg-cell p-4">
-      <div className="text-[13px] font-medium text-label-2">{label}</div>
-      <div className="mt-1 text-[28px] font-semibold leading-[34px] tracking-tight" style={tone ? { color: tone === 'good' ? 'var(--green-text)' : 'var(--red-text)' } : undefined}>{value}</div>
-      {hint && <div className="mt-1 text-[13px] text-label-3">{hint}</div>}
+      <div className="text-[13px] text-label-2">{label}</div>
+      <div className="mt-1 text-[26px] font-semibold leading-8 tracking-tight tabular-nums" style={tone ? { color: tone === 'good' ? 'var(--green-text)' : 'var(--red-text)' } : undefined}>{value}</div>
+      {hint && <div className="mt-0.5 truncate text-[13px] text-label-3">{hint}</div>}
     </div>
   )
 }

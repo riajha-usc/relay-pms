@@ -22,6 +22,7 @@
   --orange-text: #8a4b00; --orange-bg: rgba(255, 149, 0, 0.18);
   --blue-text: #0062ce; --blue-bg: rgba(0, 122, 255, 0.12);
   --gray-text: rgba(60, 60, 67, 0.73); --gray-bg: rgba(120, 120, 128, 0.14);
+  --green-dot: #34c759; --red-dot: #ff3b30; --orange-dot: #ff9500; --blue-dot: #007aff; --gray-dot: #aeaeb2;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -41,6 +42,7 @@
     --orange-text: #ffb340; --orange-bg: rgba(255, 159, 10, 0.2);
     --blue-text: #3f9eff; --blue-bg: rgba(10, 132, 255, 0.2);
     --gray-text: rgba(235, 235, 245, 0.6); --gray-bg: rgba(120, 120, 128, 0.24);
+    --green-dot: #30d158; --red-dot: #ff453a; --orange-dot: #ff9f0a; --blue-dot: #0a84ff; --gray-dot: #636366;
   }
 }
 
@@ -73,6 +75,9 @@ body {
 }
 button, select, input { font: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
+table { border-collapse: collapse; }
+th { font-weight: 500; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: var(--fill); border-radius: 4px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
