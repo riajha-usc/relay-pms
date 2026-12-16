@@ -1,6 +1,7 @@
 import { useStore } from '../store'
 import { useLookups, fmtTime } from '../lookups'
 import { Card, Dot, STATUS_TONE, Stat, money } from '../components/ui'
+import Tour from '../components/Tour'
 
 const SEV: Record<string, string> = { high: 'var(--red-dot)', medium: 'var(--orange-dot)', low: 'var(--gray-dot)' }
 
@@ -23,6 +24,7 @@ export default function Today() {
         <h1 className="text-[26px] font-semibold leading-8 tracking-tight text-label">{greeting}. Here is what needs you.</h1>
         <p className="mt-1 text-[15px] text-label-2">{state.queue.length} checks ran across both locations. {open.length} need a decision.</p>
       </header>
+      <Tour />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Stat label="Visits today" value={live.length} hint={`${live.filter((a) => a.status === 'checked-in').length} checked in`} />
         <Stat label="Coverage issues" value={issues} hint="before today's visits" tone={issues ? 'bad' : 'good'} />
