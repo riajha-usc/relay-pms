@@ -36,5 +36,8 @@ export function runAgents(state: State): QueueItem[] {
       })
     }
   }
+  // Keep decided items whose trigger has since cleared (e.g. an appealed claim) so history survives.
+  const seen = new Set(items.map((i) => i.title))
+  for (const old of state.queue) if (old.status !== 'open' && !seen.has(old.title)) items.push(old)
   return items.sort((a, b) => RANK[a.severity] - RANK[b.severity] || b.impact - a.impact)
 }
