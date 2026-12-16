@@ -34,6 +34,24 @@ function execute(s: State, q: QueueItem): State {
         waitlist: next.waitlist.filter((w) => w.patientId !== pid),
       }
     }
+    if (r.kind === 'printJob' && q.agent === 'Print Capacity Planner') {
+      const alt = q.action.startsWith('Move the job to') ? next.printers.find((p) => q.action.includes(p.name)) : undefined
+      next = { ...next, printJobs: next.printJobs.map((j) => (j.id === r.id ? { ...j, printerId: alt?.id ?? j.printerId } : j)) }
+    }
+    if (r.kind === 'scan' && q.agent === 'Scan to Claim') {
+      const scan = next.scans.find((x) => x.id === r.id)
+      const a = scan && next.appointments.find((x) => x.id === scan.appointmentId)
+      const proc = a && next.procedures.find((x) => x.cdt === a.cdt)
+      const resin = proc?.print && next.resins.find((x) => x.id === proc.print!.resinId)
+      const exists = a && next.claims.some((c) => c.patientId === a.patientId && c.dos === a.date && c.cdt === a.cdt)
+      next = { ...next, scans: next.scans.map((x) => (x.id === r.id ? { ...x, attached: true } : x)) }
+      if (a && proc && !exists)
+        next = { ...next, claims: [...next.claims, { id: `clm-${Date.now()}`, patientId: a.patientId, providerId: a.providerId, payer: next.patients.find((p) => p.id === a.patientId)!.payer, dos: a.date, cdt: proc.cdt, amount: proc.fee, materialCost: proc.print && resin ? Math.round(proc.print.ml * resin.costPerMl) : 0, paid: 0, status: 'scrubbed' }] }
+    }
+    if (r.kind === 'resin' && q.agent === 'Resin Inventory') {
+      const bottles = Number(q.action.match(/Order (\d+)/)?.[1] ?? 1)
+      next = { ...next, resins: next.resins.map((x) => (x.id === r.id ? { ...x, mlOnHand: x.mlOnHand + bottles * 1000 } : x)) }
+    }
     if (r.kind === 'claim' && q.agent === 'Denial Resolver')
       next = { ...next, claims: next.claims.map((c) => (c.id === r.id ? { ...c, status: q.action.startsWith('Write off') ? 'paid' : 'appealed' } : c)) }
   }

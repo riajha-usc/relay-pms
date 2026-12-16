@@ -13,6 +13,7 @@ const PATHS: Record<string, string> = {
   sparkle: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM5 19l.7 1.3L7 21l-1.3.7L5 23l-.7-1.3L3 21l1.3-.7z',
   copy: 'M8 8h12v12H8zM16 8V4H4v12h4',
   menu: 'M4 6h16M4 12h16M4 18h16',
+  production: 'M4 20h16M6 20V9a2 2 0 012-2h8a2 2 0 012 2v11M9 7V4h6v3M9 12h6M9 16h6',
   play: 'M6 4l14 8-14 8z',
 }
 

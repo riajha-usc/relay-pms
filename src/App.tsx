@@ -9,6 +9,7 @@ import Revenue from './pages/Revenue'
 import Queue from './pages/Queue'
 import Insights from './pages/Insights'
 import Settings from './pages/Settings'
+import Production from './pages/Production'
 import Architecture from './pages/Architecture'
 
 // Hash routing with plain #names so links survive the artifact host.
@@ -17,6 +18,7 @@ const ROUTES = [
   ['queue', 'Work Queue', Queue],
   ['schedule', 'Schedule', Schedule],
   ['patients', 'Patients', Patients],
+  ['production', 'Production', Production],
   ['revenue', 'Revenue', Revenue],
   ['insights', 'Insights', Insights],
   ['practice', 'Practice', Settings],

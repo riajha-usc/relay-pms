@@ -4,8 +4,13 @@ import { eligibilitySentinel } from './eligibility'
 import { noShowGuard, waitlistBackfill } from './schedule'
 import { arChaser, denialResolver } from './revenue'
 import { credentialingWatchdog } from './credentialing'
+import { printCapacityPlanner } from './production'
+import { resinInventory, scanToClaim } from './scanInventory'
 
 export const AGENTS: Agent[] = [
+  printCapacityPlanner,
+  scanToClaim,
+  resinInventory,
   eligibilitySentinel,
   denialResolver,
   credentialingWatchdog,
