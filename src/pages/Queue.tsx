@@ -91,7 +91,7 @@ function requestFor(q: QueueItem, L: ReturnType<typeof useLookups>): DraftReques
   const claim = L.claim.get(q.refs.find((r) => r.kind === 'claim')?.id ?? '')
   const patient = L.patient.get(q.refs.find((r) => r.kind === 'patient')?.id ?? '')
   if (q.agent === 'Denial Resolver' && claim && patient && !q.action.startsWith('Write off'))
-    return { kind: 'appeal', context: { claimId: claim.id, payer: claim.payer, memberId: patient.memberId, patient: patient.name, dos: claim.dos, cpt: claim.cpt, amount: claim.amount, provider: L.provider.get(claim.providerId)?.name ?? '', denialCode: claim.denialCode ?? '', denialReason: claim.denialReason ?? '', argument: q.rationale } }
+    return { kind: 'appeal', context: { claimId: claim.id, payer: claim.payer, memberId: patient.memberId, patient: patient.name, dos: claim.dos, cdt: claim.cdt, amount: claim.amount, provider: L.provider.get(claim.providerId)?.name ?? '', denialCode: claim.denialCode ?? '', denialReason: claim.denialReason ?? '', argument: q.rationale } }
   if (patient && ['Eligibility Sentinel', 'No-show Guard', 'Waitlist Backfill'].includes(q.agent))
     return { kind: 'patient-message', context: { firstName: patient.name.split(' ')[0], ask: q.action, context: q.title } }
   return { kind: 'summary', context: { situation: q.rationale, action: q.action } }

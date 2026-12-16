@@ -72,7 +72,7 @@ export default function Patients() {
               <ul className="space-y-1 text-[15px]">
                 {claims.map((c) => (
                   <li key={c.id} className="flex items-center justify-between">
-                    <span className="text-label">{c.dos} · CPT {c.cpt} · {money(c.amount)}</span>
+                    <span className="text-label">{c.dos} · {c.cdt} · {money(c.amount)}</span>
                     <Dot tone={STATUS_TONE[c.status]}>{c.status}</Dot>
                   </li>
                 ))}

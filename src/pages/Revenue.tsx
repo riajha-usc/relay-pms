@@ -43,7 +43,7 @@ export default function Revenue() {
                 {items.slice(0, 25).map((x) => (
                   <li key={x.id} className="rounded-sm border border-separator bg-cell p-2 text-[13px]">
                     <div className="flex justify-between font-medium text-label"><span>{L.patient.get(x.patientId)?.name}</span><span>{money(x.amount)}</span></div>
-                    <div className="text-label-2">{x.payer} · CPT {x.cpt} · {x.dos}</div>
+                    <div className="text-label-2">{x.payer} · {x.cdt} · {x.dos}</div>
                     {x.denialCode && <div className="mt-1 text-[var(--red-text)]">{x.denialCode} {x.denialReason}</div>}
                     {NEXT[s] && <div className="mt-1.5"><Button small kind="tinted" onClick={() => dispatch({ type: 'claim/status', id: x.id, status: NEXT[s]![0] })}>{NEXT[s]![1]}</Button></div>}
                   </li>
