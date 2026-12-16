@@ -18,23 +18,23 @@ export default function Patients() {
     <div className="grid gap-6 lg:grid-cols-5">
       <div className="space-y-4 lg:col-span-3">
         <header>
-          <h1 className="text-2xl font-semibold text-slate-900">Patients</h1>
-          <p className="text-sm text-slate-500">{state.patients.length} active patients</p>
+          <h1 className="text-[28px] font-bold leading-[34px] tracking-tight text-label">Patients</h1>
+          <p className="text-[15px] text-label-2">{state.patients.length} active patients</p>
         </header>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or member ID" className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm" />
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-          <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or member ID" className="w-full rounded-sm border border-separator bg-cell px-3 py-2 text-[15px]" />
+        <div className="overflow-hidden rounded-md border border-separator bg-cell">
+          <table className="w-full text-[15px]">
+            <thead className="bg-grouped text-left text-[13px] font-medium text-label-2">
               <tr><th className="px-3 py-2">Name</th><th>Payer</th><th>Balance</th><th>No-show risk</th><th>Last visit</th></tr>
             </thead>
             <tbody>
               {list.map((x) => (
-                <tr key={x.id} onClick={() => setSel(x.id)} className={cx('cursor-pointer border-t border-slate-100 hover:bg-teal-50/50', sel === x.id && 'bg-teal-50')}>
-                  <td className="px-3 py-2 font-medium text-slate-800">{x.name}</td>
-                  <td className="text-slate-600">{x.payer}</td>
-                  <td className={x.balance ? 'text-rose-700' : 'text-slate-500'}>{money(x.balance)}</td>
+                <tr key={x.id} onClick={() => setSel(x.id)} className={cx('cursor-pointer border-t border-separator hover:bg-fill', sel === x.id && 'bg-accent-tint')}>
+                  <td className="px-3 py-2 font-medium text-label">{x.name}</td>
+                  <td className="text-label-2">{x.payer}</td>
+                  <td className={x.balance ? 'text-[var(--red-text)]' : 'text-label-2'}>{money(x.balance)}</td>
                   <td><Badge tone={x.noShowRisk > 0.45 ? 'red' : x.noShowRisk > 0.2 ? 'amber' : 'green'}>{Math.round(x.noShowRisk * 100)}%</Badge></td>
-                  <td className="text-slate-500">{x.lastVisit}</td>
+                  <td className="text-label-2">{x.lastVisit}</td>
                 </tr>
               ))}
             </tbody>
@@ -42,41 +42,41 @@ export default function Patients() {
         </div>
       </div>
       <div className="lg:col-span-2">
-        {!p ? <Card><p className="text-sm text-slate-500">Select a patient to see their 360° view.</p></Card> : (
+        {!p ? <Card><p className="text-[15px] text-label-2">Select a patient to see their 360° view.</p></Card> : (
           <div className="space-y-4">
             <Card title={p.name}>
-              <dl className="grid grid-cols-2 gap-y-1 text-sm">
-                <dt className="text-slate-500">DOB</dt><dd>{p.dob}</dd>
-                <dt className="text-slate-500">Phone</dt><dd>{p.phone}</dd>
-                <dt className="text-slate-500">Coverage</dt><dd>{p.payer} · {p.memberId}</dd>
-                <dt className="text-slate-500">Preferred site</dt><dd>{L.location.get(p.preferredLocationId)?.name}</dd>
-                <dt className="text-slate-500">Balance</dt><dd className={p.balance ? 'font-medium text-rose-700' : ''}>{money(p.balance)}</dd>
+              <dl className="grid grid-cols-2 gap-y-1 text-[15px]">
+                <dt className="text-label-2">DOB</dt><dd>{p.dob}</dd>
+                <dt className="text-label-2">Phone</dt><dd>{p.phone}</dd>
+                <dt className="text-label-2">Coverage</dt><dd>{p.payer} · {p.memberId}</dd>
+                <dt className="text-label-2">Preferred site</dt><dd>{L.location.get(p.preferredLocationId)?.name}</dd>
+                <dt className="text-label-2">Balance</dt><dd className={p.balance ? 'font-medium text-[var(--red-text)]' : ''}>{money(p.balance)}</dd>
               </dl>
             </Card>
             {queue.length > 0 && (
               <Card title="Relay is working on">
-                <ul className="space-y-1 text-sm">{queue.map((x) => <li key={x.id}>◆ {x.title}</li>)}</ul>
+                <ul className="space-y-1 text-[15px]">{queue.map((x) => <li key={x.id}>◆ {x.title}</li>)}</ul>
               </Card>
             )}
             <Card title="Visits">
-              <ul className="max-h-56 space-y-1 overflow-y-auto text-sm">
+              <ul className="max-h-56 space-y-1 overflow-y-auto text-[15px]">
                 {appts.map((a) => (
                   <li key={a.id} className="flex items-center justify-between">
-                    <span className="text-slate-700">{fmtDate(a.date)} {fmtTime(a.time)} · {a.type}</span>
+                    <span className="text-label">{fmtDate(a.date)} {fmtTime(a.time)} · {a.type}</span>
                     <Badge tone={STATUS_TONE[a.status]}>{a.status}</Badge>
                   </li>
                 ))}
               </ul>
             </Card>
             <Card title="Claims">
-              <ul className="space-y-1 text-sm">
+              <ul className="space-y-1 text-[15px]">
                 {claims.map((c) => (
                   <li key={c.id} className="flex items-center justify-between">
-                    <span className="text-slate-700">{c.dos} · CPT {c.cpt} · {money(c.amount)}</span>
+                    <span className="text-label">{c.dos} · CPT {c.cpt} · {money(c.amount)}</span>
                     <Badge tone={STATUS_TONE[c.status]}>{c.status}</Badge>
                   </li>
                 ))}
-                {claims.length === 0 && <li className="text-slate-500">No claims.</li>}
+                {claims.length === 0 && <li className="text-label-2">No claims.</li>}
               </ul>
             </Card>
           </div>
