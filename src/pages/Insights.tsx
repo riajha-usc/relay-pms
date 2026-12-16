@@ -41,9 +41,9 @@ export default function Insights() {
   const approved = state.queue.filter((q) => q.status === 'approved')
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-6xl space-y-6">
       <header>
-        <h1 className="text-[28px] font-bold leading-[34px] tracking-tight text-label">Insights</h1>
+        <h1 className="text-[26px] font-semibold leading-8 tracking-tight text-label">Insights</h1>
         <p className="text-[15px] text-label-2">The numbers an owner checks weekly, plus what the agents did about them.</p>
       </header>
       <div className="grid gap-4 lg:grid-cols-2">

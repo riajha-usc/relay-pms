@@ -19,9 +19,9 @@ export default function Revenue() {
   const collected = c.reduce((n, x) => n + x.paid, 0)
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-6xl space-y-6">
       <header>
-        <h1 className="text-[28px] font-bold leading-[34px] tracking-tight text-label">Revenue cycle</h1>
+        <h1 className="text-[26px] font-semibold leading-8 tracking-tight text-label">Revenue cycle</h1>
         <p className="text-[15px] text-label-2">Claims move left to right. Denials are worked by expected recovery, not arrival order.</p>
       </header>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -34,7 +34,7 @@ export default function Revenue() {
         {STAGES.map((s) => {
           const items = c.filter((x) => x.status === s).sort((a, b) => b.amount - a.amount)
           return (
-            <div key={s} className="rounded-md border border-separator bg-grouped">
+            <div key={s} className="rounded-md bg-fill/60">
               <div className="flex items-center justify-between px-3 py-2">
                 <Badge tone={STATUS_TONE[s]}>{s}</Badge>
                 <span className="text-[13px] text-label-2">{items.length} · {money(items.reduce((n, x) => n + x.amount, 0))}</span>
@@ -55,7 +55,7 @@ export default function Revenue() {
       </div>
       <Card title="Denials by reason">
         <table className="w-full text-[15px]">
-          <thead className="text-left text-[13px] font-medium text-label-2"><tr><th className="py-1">Code</th><th>Reason</th><th>Count</th><th>Amount</th><th>Preventable upstream?</th></tr></thead>
+          <thead className="text-left text-[13px] text-label-3"><tr className="border-b border-separator"><th className="py-1">Code</th><th>Reason</th><th>Count</th><th>Amount</th><th>Preventable upstream?</th></tr></thead>
           <tbody>
             {Object.entries(c.filter((x) => x.denialCode).reduce<Record<string, { reason: string; n: number; amt: number }>>((m, x) => {
               const k = x.denialCode!; m[k] = m[k] ?? { reason: x.denialReason!, n: 0, amt: 0 }; m[k].n++; m[k].amt += x.amount; return m

@@ -11,9 +11,9 @@ const PRINCIPLES: [string, string][] = [
 
 export default function Architecture() {
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-6xl space-y-6">
       <header>
-        <h1 className="text-[28px] font-bold leading-[34px] tracking-tight text-label">How Relay works</h1>
+        <h1 className="text-[26px] font-semibold leading-8 tracking-tight text-label">How Relay works</h1>
         <p className="text-[15px] text-label-2">Architecture of the demo you are using and of the production system it is designed to become.</p>
       </header>
       <Card title="Architecture diagram">

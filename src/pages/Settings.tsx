@@ -11,9 +11,9 @@ const Exp = ({ today, iso }: { today: string; iso: string }) => {
 export default function Settings() {
   const { state } = useStore()
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-6xl space-y-6">
       <header>
-        <h1 className="text-[28px] font-bold leading-[34px] tracking-tight text-label">Practice</h1>
+        <h1 className="text-[26px] font-semibold leading-8 tracking-tight text-label">Practice</h1>
         <p className="text-[15px] text-label-2">Locations, providers, credentialing and the agents that watch them.</p>
       </header>
       <div className="grid gap-4 lg:grid-cols-2">
@@ -34,7 +34,7 @@ export default function Settings() {
       </div>
       <Card title="Provider credentialing">
         <table className="w-full text-[15px]">
-          <thead className="text-left text-[13px] font-medium text-label-2"><tr><th className="py-1">Provider</th><th>NPI</th><th>License</th><th>DEA</th><th>Payer enrollments</th></tr></thead>
+          <thead className="text-left text-[13px] text-label-3"><tr className="border-b border-separator"><th className="py-1">Provider</th><th>NPI</th><th>License</th><th>DEA</th><th>Payer enrollments</th></tr></thead>
           <tbody>
             {state.providers.map((p) => (
               <tr key={p.id} className="border-t border-separator align-top">
