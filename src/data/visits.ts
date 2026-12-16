@@ -26,7 +26,8 @@ export function makeAppointments(today: string, patients: Patient[], providers: 
           : r < 0.06 ? 'cancelled' : d === 0 && time < '11:00' ? 'checked-in' : rnd() < 0.6 ? 'confirmed' : 'scheduled'
         const e = rnd()
         const eligibility: Eligibility = past ? 'verified' : e < 0.78 ? 'verified' : e < 0.88 ? 'unknown' : e < 0.95 ? 'inactive' : 'needs-auth'
-        const proc = prov.specialty === 'Hygiene' ? procedures.find((x) => x.cdt === 'D1110')! : procedures.find((x) => x.cdt === pick(MIX))!
+        const code = prov.specialty === 'Hygiene' ? 'D1110' : pick(MIX)
+        const proc = procedures.find((x) => x.cdt === code)!
         out.push({
           id: `appt-${++n}`,
           patientId: pick(patients).id,
