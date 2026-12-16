@@ -1,12 +1,78 @@
 @import "tailwindcss";
 
-@theme {
-  --color-ink: #0f172a;
-  --color-brand: #0d9488;
-  --color-brand-soft: #ccfbf1;
+/*
+ * Semantic tokens after Apple's HIG: one name per role, light and dark values,
+ * system appearance followed automatically. Text-on-background pairs are
+ * chosen to clear 4.5:1 in both schemes.
+ */
+:root {
+  --label: #000000;
+  --label-2: rgba(60, 60, 67, 0.73);
+  --label-3: rgba(60, 60, 67, 0.5);
+  --separator: rgba(60, 60, 67, 0.2);
+  --bg-grouped: #f2f2f7;
+  --bg-cell: #ffffff;
+  --fill: rgba(120, 120, 128, 0.12);
+  --accent: #007aff;
+  --accent-fill: #0071ec;
+  --accent-text: #0062ce;
+  --accent-tint: rgba(0, 122, 255, 0.12);
+  --green-text: #1b6b35; --green-bg: rgba(52, 199, 89, 0.16);
+  --red-text: #b3261e; --red-bg: rgba(255, 59, 48, 0.14);
+  --orange-text: #8a4b00; --orange-bg: rgba(255, 149, 0, 0.18);
+  --blue-text: #0062ce; --blue-bg: rgba(0, 122, 255, 0.12);
+  --gray-text: rgba(60, 60, 67, 0.73); --gray-bg: rgba(120, 120, 128, 0.14);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --label: #ffffff;
+    --label-2: rgba(235, 235, 245, 0.6);
+    --label-3: rgba(235, 235, 245, 0.4);
+    --separator: rgba(84, 84, 88, 0.6);
+    --bg-grouped: #000000;
+    --bg-cell: #1c1c1e;
+    --fill: rgba(120, 120, 128, 0.24);
+    --accent: #0a84ff;
+    --accent-fill: #0974df;
+    --accent-text: #3f9eff;
+    --accent-tint: rgba(10, 132, 255, 0.2);
+    --green-text: #4cd964; --green-bg: rgba(48, 209, 88, 0.2);
+    --red-text: #ff6961; --red-bg: rgba(255, 69, 58, 0.2);
+    --orange-text: #ffb340; --orange-bg: rgba(255, 159, 10, 0.2);
+    --blue-text: #3f9eff; --blue-bg: rgba(10, 132, 255, 0.2);
+    --gray-text: rgba(235, 235, 245, 0.6); --gray-bg: rgba(120, 120, 128, 0.24);
+  }
+}
+
+@theme inline {
+  --color-label: var(--label);
+  --color-label-2: var(--label-2);
+  --color-label-3: var(--label-3);
+  --color-separator: var(--separator);
+  --color-grouped: var(--bg-grouped);
+  --color-cell: var(--bg-cell);
+  --color-fill: var(--fill);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-text: var(--accent-text);
+  --color-accent-tint: var(--accent-tint);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 html, body, #root { height: 100%; }
-body { @apply bg-slate-50 text-slate-800 antialiased; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body {
+  background: var(--bg-grouped);
+  color: var(--label);
+  color-scheme: light dark;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px; line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+button, select, input { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: var(--fill); border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
