@@ -43,6 +43,63 @@ export interface Appointment {
   type: string
   status: ApptStatus
   eligibility: Eligibility
+  /** CDT procedure code for the planned treatment, when known. */
+  cdt?: string
+  /** Set when the procedure needs a chairside print (crown, night guard, surgical guide). */
+  printJobId?: ID
+  scanId?: ID
+}
+
+export type PrinterModel = 'NanoPrint' | 'Pro 2' | 'Midas'
+
+export interface Printer {
+  id: ID
+  name: string
+  model: PrinterModel
+  locationId: ID
+  status: 'idle' | 'printing' | 'maintenance'
+}
+
+export interface Resin {
+  id: ID
+  name: string
+  models: PrinterModel[]
+  mlOnHand: number
+  mlReorderPoint: number
+  costPerMl: number
+  mlUsed30d: number
+}
+
+/** A chairside procedure. `print` describes the production step when one is required. */
+export interface Procedure {
+  cdt: string
+  name: string
+  fee: number
+  minutes: number
+  print?: { resinId: ID; model: PrinterModel; printMinutes: number; postMinutes: number; ml: number }
+}
+
+export type PrintStatus = 'queued' | 'printing' | 'post-processing' | 'done' | 'failed'
+
+export interface PrintJob {
+  id: ID
+  appointmentId: ID
+  printerId: ID
+  resinId: ID
+  cdt: string
+  start: string // HH:MM
+  minutes: number // print + wash/cure
+  status: PrintStatus
+  ml: number
+}
+
+export interface Scan {
+  id: ID
+  patientId: ID
+  appointmentId: ID
+  device: 'Foundation' | 'ScanOS'
+  capturedAt: string
+  attached: boolean
 }
 
 export type ClaimStatus = 'draft' | 'scrubbed' | 'submitted' | 'paid' | 'denied' | 'appealed'
@@ -53,8 +110,9 @@ export interface Claim {
   providerId: ID
   payer: string
   dos: string
-  cpt: string
+  cdt: string
   amount: number
+  materialCost: number
   paid: number
   status: ClaimStatus
   submitted?: string
@@ -76,7 +134,7 @@ export interface QueueItem {
   severity: Severity
   impact: number // estimated dollars protected or recovered
   status: QueueStatus
-  refs: { kind: 'appointment' | 'claim' | 'provider' | 'patient'; id: ID }[]
+  refs: { kind: 'appointment' | 'claim' | 'provider' | 'patient' | 'printer' | 'resin' | 'scan' | 'printJob'; id: ID }[]
   createdAt: string
   draft?: string
 }
@@ -91,6 +149,11 @@ export interface State {
   appointments: Appointment[]
   claims: Claim[]
   waitlist: WaitlistEntry[]
+  printers: Printer[]
+  resins: Resin[]
+  procedures: Procedure[]
+  printJobs: PrintJob[]
+  scans: Scan[]
   queue: QueueItem[]
   log: EventLog[]
 }
