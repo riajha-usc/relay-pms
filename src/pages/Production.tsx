@@ -1,6 +1,7 @@
 import { useStore } from '../store'
 import { useLookups, fmtTime } from '../lookups'
 import { Card, Dot, Stat, money, type Tone } from '../components/ui'
+import { committedMl } from '../agents/scanInventory'
 
 const JOB_TONE: Record<string, Tone> = { queued: 'slate', printing: 'blue', 'post-processing': 'amber', done: 'green', failed: 'red' }
 
@@ -67,18 +68,19 @@ export default function Production() {
         <Card title="Resin inventory" className="lg:col-span-2">
           <ul className="space-y-3">
             {state.resins.map((r) => {
-              const committed = state.printJobs.filter((j) => j.resinId === r.id && j.status === 'queued').reduce((n, j) => n + j.ml, 0)
+              const committed = committedMl(state, r.id)
               const perDay = r.mlUsed30d / 30
-              const days = perDay ? Math.floor((r.mlOnHand - committed) / perDay) : 99
+              const spare = r.mlOnHand - committed
+              const days = spare <= 0 ? 0 : perDay ? Math.floor(spare / perDay) : 99
               const pct = Math.min(100, Math.round((r.mlOnHand / (r.mlReorderPoint * 3)) * 100))
               return (
                 <li key={r.id}>
                   <div className="flex items-baseline justify-between text-[13px]">
                     <span className="font-medium text-label">{r.name}</span>
-                    <span className={days <= 7 ? 'font-medium text-[var(--red-text)]' : 'text-label-2'}>{days} days left</span>
+                    <span className={days <= 7 ? 'font-medium text-[var(--red-text)]' : 'text-label-2'}>{spare <= 0 ? `short by ${-spare} ml` : `${days} days left`}</span>
                   </div>
                   <div className="mt-1 h-2 rounded bg-fill"><div className="h-2 rounded" style={{ width: `${pct}%`, background: days <= 7 ? 'var(--red-dot)' : days <= 14 ? 'var(--orange-dot)' : 'var(--green-dot)' }} /></div>
-                  <div className="mt-0.5 text-[12px] text-label-3">{r.mlOnHand} ml on hand · {committed} ml queued · {Math.round(perDay)} ml/day · reorder at {r.mlReorderPoint} ml</div>
+                  <div className="mt-0.5 text-[12px] text-label-3">{r.mlOnHand} ml on hand · {committed} ml queued this week · {Math.round(perDay)} ml/day · reorder at {r.mlReorderPoint} ml</div>
                 </li>
               )
             })}

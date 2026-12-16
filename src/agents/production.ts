@@ -1,6 +1,7 @@
 import type { Agent } from './types'
 import type { State } from '../types'
 import { daysBetween } from '../data/random'
+import { committedMl } from './scanInventory'
 
 const toMin = (hhmm: string) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m }
 const fmt = (min: number) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`
@@ -45,7 +46,7 @@ export const printCapacityPlanner: Agent = {
         })
         continue
       }
-      const committed = s.printJobs.filter((j) => j.resinId === r.id && j.status === 'queued').reduce((n, j) => n + j.ml, 0)
+      const committed = committedMl(s, r.id)
       if (r.mlOnHand - committed < 0)
         out.push({
           agent: this.name, severity: 'high' as const, impact: proc.fee, refs: [...refs, { kind: 'resin' as const, id: r.id }],
