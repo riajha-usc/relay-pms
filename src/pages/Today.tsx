@@ -15,6 +15,7 @@ export default function Today() {
   const atRisk = open.reduce((n, q) => n + q.impact, 0)
   const deniedClaims = state.claims.filter((c) => c.status === 'denied')
   const denied = deniedClaims.reduce((n, c) => n + c.amount, 0)
+  const prints = state.printJobs.filter((j) => state.appointments.find((a) => a.id === j.appointmentId)?.date === state.today).length
   const hour = new Date().getHours()
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
 
@@ -22,7 +23,7 @@ export default function Today() {
     <div className="mx-auto max-w-6xl space-y-6">
       <header>
         <h1 className="text-[26px] font-semibold leading-8 tracking-tight text-label">{greeting}. Here is what needs you.</h1>
-        <p className="mt-1 text-[15px] text-label-2">{state.queue.length} checks ran across both locations. {open.length} need a decision.</p>
+        <p className="mt-1 text-[15px] text-label-2">{state.queue.length} checks ran across both locations and {prints} chairside prints. {open.length} need a decision.</p>
       </header>
       <Tour />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

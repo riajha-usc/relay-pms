@@ -20,9 +20,9 @@ export function makeProviders(today: string): Provider[] {
     specialty,
     locationIds,
     npi: String(1000000000 + int(0, 899999999)),
-    // one license expiring soon, one DEA lapsed-ish, rest healthy
+    // one license expiring soon, one DEA (prescriber) lapsing, hygienist has no DEA relevance
     licenseExpires: i === 2 ? addDays(today, 21) : addDays(today, int(120, 700)),
-    deaExpires: i === 4 ? addDays(today, 9) : addDays(today, int(200, 900)),
+    deaExpires: i === 1 ? addDays(today, 9) : addDays(today, int(200, 900)),
     enrollments: PAYERS.slice(0, 5).map((payer, j) => ({
       payer,
       status: i === 3 && j === 2 ? 'pending' : i === 1 && j === 4 ? 'expired' : 'active',

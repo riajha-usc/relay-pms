@@ -3,7 +3,7 @@ import { Icon } from './icons'
 
 const KEY = 'relay-tour-dismissed'
 const STEPS: [string, string, string][] = [
-  ['Open the Work Queue', 'Six agents have already run. Each item says what they found, why it matters and what they propose.', '#queue'],
+  ['Open the Work Queue', 'Nine agents have already run. Each item says what they found, why it matters and what they propose.', '#queue'],
   ['Draft an appeal with AI', 'On a Denial Resolver item, click Draft with AI. Claude writes the letter; you review it.', '#queue'],
   ['Approve one item', 'Approve executes the action and logs it. Then check Insights to see the dollars protected.', '#insights'],
 ]

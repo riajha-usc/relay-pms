@@ -57,7 +57,7 @@ export default function App() {
           {!collapsed && (
             <div className="min-w-0">
               <div className="text-[17px] font-semibold tracking-tight text-label">Relay</div>
-              <div className="truncate text-[12px] text-label-2">Harbor Medical Group</div>
+              <div className="truncate text-[12px] text-label-2">Harbor Dental Group</div>
             </div>
           )}
         </div>
