@@ -21,40 +21,40 @@ export default function Schedule() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Schedule</h1>
-          <p className="text-sm text-slate-500">{appts.length} visits · {open} open slots the Waitlist Backfill agent is working</p>
+          <h1 className="text-[28px] font-bold leading-[34px] tracking-tight text-label">Schedule</h1>
+          <p className="text-[15px] text-label-2">{appts.length} visits · {open} open slots the Waitlist Backfill agent is working</p>
         </div>
-        <select value={loc} onChange={(e) => setLoc(e.target.value)} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm">
+        <select value={loc} onChange={(e) => setLoc(e.target.value)} className="rounded-sm border border-separator bg-cell px-3 py-1.5 text-[15px]">
           <option value="all">All locations</option>
           {state.locations.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
         </select>
       </header>
       <div className="flex gap-1 overflow-x-auto">
         {days.map((d) => (
-          <button key={d} onClick={() => setDate(d)} className={cx('shrink-0 rounded-lg px-3 py-1.5 text-sm', d === date ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200', d === state.today && 'font-semibold')}>
+          <button key={d} onClick={() => setDate(d)} className={cx('min-h-8 shrink-0 rounded-sm px-3 text-[13px] font-medium transition-colors duration-200 ease-apple', d === date ? 'bg-accent-tint text-accent-text' : 'text-label-2 hover:bg-fill')}>
             {fmtDate(d)}{d === state.today ? ' · today' : ''}
           </button>
         ))}
       </div>
       <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${provs.length}, minmax(14rem, 1fr))` }}>
         {provs.map((p) => (
-          <div key={p.id} className="rounded-xl border border-slate-200 bg-white shadow-sm">
-            <div className="border-b border-slate-100 px-3 py-2">
-              <div className="text-sm font-semibold text-slate-800">{p.name}</div>
-              <div className="text-xs text-slate-500">{p.specialty}</div>
+          <div key={p.id} className="rounded-md border border-separator bg-cell">
+            <div className="border-b border-separator px-3 py-2">
+              <div className="text-[15px] font-semibold text-label">{p.name}</div>
+              <div className="text-[13px] text-label-2">{p.specialty}</div>
             </div>
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-separator">
               {appts.filter((a) => a.providerId === p.id).sort((a, b) => a.time.localeCompare(b.time)).map((a) => (
-                <li key={a.id} className={cx('px-3 py-2', a.status === 'cancelled' && 'bg-amber-50/60')}>
+                <li key={a.id} className={cx('px-3 py-2', a.status === 'cancelled' && 'bg-[var(--orange-bg)]')}>
                   <div className="flex items-center justify-between">
-                    <span className="text-xs tabular-nums text-slate-500">{fmtTime(a.time)} · {a.minutes}m</span>
+                    <span className="text-[13px] tabular-nums text-label-2">{fmtTime(a.time)} · {a.minutes}m</span>
                     <Badge tone={STATUS_TONE[a.eligibility]}>{a.eligibility}</Badge>
                   </div>
-                  <div className="truncate text-sm font-medium text-slate-800">{a.status === 'cancelled' ? 'Open slot' : L.patient.get(a.patientId)?.name}</div>
+                  <div className="truncate text-[15px] font-medium text-label">{a.status === 'cancelled' ? 'Open slot' : L.patient.get(a.patientId)?.name}</div>
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-slate-500">{a.type}</span>
+                    <span className="text-[13px] text-label-2">{a.type}</span>
                     <select value={a.status} onChange={(e) => dispatch({ type: 'appt/status', id: a.id, status: e.target.value as ApptStatus })}
-                      className="rounded border border-slate-200 bg-white px-1 py-0.5 text-[11px] text-slate-600">
+                      className="rounded border border-separator bg-cell px-1 py-0.5 text-[11px] text-label-2">
                       {STATUSES.map((s) => <option key={s}>{s}</option>)}
                     </select>
                   </div>
