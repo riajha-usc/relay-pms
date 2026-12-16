@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useStore } from './store'
 import { cx } from './components/ui'
+import { Icon } from './components/icons'
 import Today from './pages/Today'
 import Schedule from './pages/Schedule'
 import Patients from './pages/Patients'
@@ -41,17 +42,18 @@ export default function App() {
   return (
     <div className="flex h-full">
       {/* macOS-style sidebar: light, translucent-feeling, selected row tinted with the accent. */}
-      <aside className="flex w-60 shrink-0 flex-col border-r border-separator bg-grouped">
+      <aside className="flex w-[232px] shrink-0 flex-col border-r border-separator bg-grouped">
         <div className="px-5 pb-3 pt-6">
-          <div className="text-[17px] font-semibold text-label">Relay</div>
+          <div className="text-[17px] font-semibold tracking-tight text-label">Relay</div>
           <div className="text-[13px] text-label-2">Harbor Medical Group</div>
         </div>
         <nav className="flex-1 space-y-0.5 px-3">
           {ROUTES.map(([id, label]) => (
             <a key={id} href={`#${id}`} aria-current={route === id ? 'page' : undefined}
-              className={cx('flex min-h-8 items-center justify-between rounded-sm px-3 text-[15px] transition-colors duration-200 ease-apple',
+              className={cx('flex min-h-8 items-center gap-2.5 rounded-sm px-3 text-[15px] transition-colors duration-200 ease-apple',
                 route === id ? 'bg-accent-tint font-medium text-accent-text' : 'text-label hover:bg-fill')}>
-              {label}
+              <Icon name={id} size={17} className={route === id ? 'text-accent' : 'text-label-2'} />
+              <span className="flex-1">{label}</span>
               {id === 'queue' && open > 0 && <span className="rounded-full bg-accent-fill px-2 py-0.5 text-[11px] font-semibold text-white">{open}</span>}
             </a>
           ))}
