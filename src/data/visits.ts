@@ -1,7 +1,9 @@
 import type { Appointment, Claim, Eligibility, Patient, Provider, WaitlistEntry } from '../types'
 import { addDays, int, pick, rnd } from './random'
+import { procedures } from './production'
 
-const TYPES = ['Office visit', 'Follow-up', 'Annual physical', 'New patient', 'Procedure', 'Telehealth']
+// Weighted mix: hygiene and exams dominate, printed procedures are a steady minority.
+const MIX = ['D1110', 'D1110', 'D0120', 'D0120', 'D0274', 'D2392', 'D2392', 'D2740', 'D2740', 'D9944', 'D6190', 'D2799', 'D7140', 'D8090']
 const SLOTS = ['08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00']
 
 export function makeAppointments(today: string, patients: Patient[], providers: Provider[]): Appointment[] {
@@ -24,13 +26,14 @@ export function makeAppointments(today: string, patients: Patient[], providers: 
           : r < 0.06 ? 'cancelled' : d === 0 && time < '11:00' ? 'checked-in' : rnd() < 0.6 ? 'confirmed' : 'scheduled'
         const e = rnd()
         const eligibility: Eligibility = past ? 'verified' : e < 0.78 ? 'verified' : e < 0.88 ? 'unknown' : e < 0.95 ? 'inactive' : 'needs-auth'
+        const proc = prov.specialty === 'Hygiene' ? procedures.find((x) => x.cdt === 'D1110')! : procedures.find((x) => x.cdt === pick(MIX))!
         out.push({
           id: `appt-${++n}`,
           patientId: pick(patients).id,
           providerId: prov.id,
           locationId: pick(prov.locationIds),
-          date, time, minutes: rnd() < 0.3 ? 30 : 15,
-          type: pick(TYPES), status, eligibility,
+          date, time, minutes: proc.minutes,
+          type: proc.name, cdt: proc.cdt, status, eligibility,
         })
       }
     }
@@ -39,21 +42,22 @@ export function makeAppointments(today: string, patients: Patient[], providers: 
 }
 
 const DENIALS: [string, string][] = [
-  ['CO-197', 'Precertification/authorization absent'],
-  ['CO-16', 'Claim lacks information or has submission errors'],
-  ['CO-4', 'Procedure code inconsistent with modifier'],
+  ['CO-197', 'Pre-authorization absent (crown, guard or implant guide)'],
+  ['CO-16', 'Claim lacks information: missing tooth number or x-ray attachment'],
+  ['CO-4', 'Procedure code inconsistent with documentation'],
   ['CO-29', 'Time limit for filing has expired'],
-  ['CO-11', 'Diagnosis inconsistent with procedure'],
+  ['CO-119', 'Benefit maximum for this period has been reached'],
   ['PR-27', 'Expenses incurred after coverage terminated'],
 ]
-const CPTS = ['99213', '99214', '99215', '99203', '99204', '93000', '17110', '99396']
 
 export function makeClaims(today: string, appts: Appointment[], patients: Patient[]): Claim[] {
   const byId = new Map(patients.map((p) => [p.id, p]))
   return appts
     .filter((a) => a.status === 'completed')
     .map((a, i) => {
-      const amount = int(95, 420)
+      const proc = procedures.find((x) => x.cdt === a.cdt)!
+      const amount = proc.fee || int(60, 120)
+      const materialCost = proc.print ? Math.round(proc.print.ml * 0.5 * (1 + rnd() * 0.3)) : 0
       const age = -Math.round((new Date(a.date + 'T12:00:00').getTime() - new Date(today + 'T12:00:00').getTime()) / 86400000)
       const r = rnd()
       let status: Claim['status'] = 'submitted'
@@ -66,7 +70,7 @@ export function makeClaims(today: string, appts: Appointment[], patients: Patien
         patientId: a.patientId,
         providerId: a.providerId,
         payer: byId.get(a.patientId)!.payer,
-        dos: a.date, cpt: pick(CPTS), amount,
+        dos: a.date, cdt: a.cdt!, amount, materialCost,
         paid: status === 'paid' ? Math.round(amount * (0.55 + rnd() * 0.35)) : 0,
         status,
         submitted: status === 'draft' ? undefined : addDays(a.date, int(1, 3)),

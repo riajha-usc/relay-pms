@@ -2,17 +2,17 @@ import type { Location, Patient, Provider } from '../types'
 import { FIRST, LAST, PAYERS, addDays, int, pick, rnd } from './random'
 
 export const locations: Location[] = [
-  { id: 'loc-1', name: 'Harbor Medical – Downtown', city: 'Oakland' },
-  { id: 'loc-2', name: 'Harbor Medical – Lakeside', city: 'Alameda' },
+  { id: 'loc-1', name: 'Harbor Dental, Downtown', city: 'Oakland' },
+  { id: 'loc-2', name: 'Harbor Dental, Lakeside', city: 'Alameda' },
 ]
 
 export function makeProviders(today: string): Provider[] {
   const specs: [string, string, string[]][] = [
-    ['Dr. Elena Vasquez', 'Family Medicine', ['loc-1']],
-    ['Dr. Samuel Osei', 'Internal Medicine', ['loc-1', 'loc-2']],
-    ['Dr. Wei Chen', 'Cardiology', ['loc-2']],
-    ['Dr. Aisha Rahman', 'Dermatology', ['loc-1', 'loc-2']],
-    ['Jordan Blake, PA-C', 'Family Medicine', ['loc-2']],
+    ['Dr. Elena Vasquez, DDS', 'General dentistry', ['loc-1']],
+    ['Dr. Samuel Osei, DMD', 'Prosthodontics', ['loc-1', 'loc-2']],
+    ['Dr. Wei Chen, DDS', 'Oral surgery', ['loc-2']],
+    ['Dr. Aisha Rahman, DDS', 'General dentistry', ['loc-1', 'loc-2']],
+    ['Jordan Blake, RDH', 'Hygiene', ['loc-2']],
   ]
   return specs.map(([name, specialty, locationIds], i) => ({
     id: `prov-${i + 1}`,

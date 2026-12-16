@@ -18,7 +18,7 @@ export const FIRST = ['Maya', 'Liam', 'Priya', 'Noah', 'Sofia', 'Ethan', 'Amara'
   'Zoe', 'Omar', 'Grace', 'Arjun', 'Lena', 'Diego', 'Nora', 'Kai', 'Isla', 'Theo', 'Ava', 'Rafael', 'Ines', 'Jonah']
 export const LAST = ['Patel', 'Nguyen', 'Garcia', 'Okafor', 'Kim', 'Rossi', 'Haddad', 'Schmidt', 'Silva', 'Ahmed',
   'Brennan', 'Tanaka', 'Mensah', 'Novak', 'Reyes', 'Dubois', 'Ivanova', 'Osei', 'Larsen', 'Moreau']
-export const PAYERS = ['Aetna', 'BlueCross', 'UnitedHealthcare', 'Cigna', 'Medicare', 'Humana', 'Medicaid']
+export const PAYERS = ['Delta Dental', 'MetLife', 'Cigna Dental', 'Aetna Dental', 'Guardian', 'Medicaid', 'Humana Dental']
 
 export function addDays(iso: string, n: number): string {
   const d = new Date(iso + 'T12:00:00')
