@@ -13,31 +13,31 @@ export default function Architecture() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-semibold text-slate-900">How Relay works</h1>
-        <p className="text-sm text-slate-500">Architecture of the demo you are using and of the production system it is designed to become.</p>
+        <h1 className="text-[28px] font-bold leading-[34px] tracking-tight text-label">How Relay works</h1>
+        <p className="text-[15px] text-label-2">Architecture of the demo you are using and of the production system it is designed to become.</p>
       </header>
       <Card title="Architecture diagram">
-        <img src="architecture.svg" alt="Relay architecture: clients, core platform with records, event stream, agent runtime, work queue, language layer, and integration adapters" className="w-full rounded-lg border border-slate-100" />
+        <img src="architecture.svg" alt="Relay architecture: clients, core platform with records, event stream, agent runtime, work queue, language layer, and integration adapters" className="w-full rounded-sm border border-separator" />
       </Card>
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Design principles">
-          <ul className="space-y-3 text-sm">
-            {PRINCIPLES.map(([t, d]) => <li key={t}><div className="font-medium text-slate-800">{t}</div><div className="text-slate-600">{d}</div></li>)}
+          <ul className="space-y-3 text-[15px]">
+            {PRINCIPLES.map(([t, d]) => <li key={t}><div className="font-medium text-label">{t}</div><div className="text-label-2">{d}</div></li>)}
           </ul>
         </Card>
         <Card title="The loop, in this demo">
-          <ol className="list-decimal space-y-2 pl-5 text-sm text-slate-700">
+          <ol className="list-decimal space-y-2 pl-5 text-[15px] text-label">
             <li><b>Records</b> are seeded deterministically: 2 locations, 5 providers, 120 patients, ~5 weeks of visits and the claims they produced.</li>
-            <li><b>Agents</b> ({AGENTS.length}) run as pure functions over the state on every change: <code className="text-xs">runAgents(state) → QueueItem[]</code>.</li>
+            <li><b>Agents</b> ({AGENTS.length}) run as pure functions over the state on every change: <code className="text-[13px]">runAgents(state) → QueueItem[]</code>.</li>
             <li><b>Queue</b> ranks proposals by severity and expected dollar impact.</li>
             <li><b>Approve</b> dispatches to the store, which executes the side effect (verify eligibility, confirm visit, backfill slot, appeal claim) and appends to the audit log.</li>
             <li><b>Claude</b> drafts appeal letters and patient messages when the app runs inside a Claude artifact; elsewhere a template stands in so nothing blocks.</li>
           </ol>
-          <p className="mt-3 text-xs text-slate-500">Production swaps the in-browser store for Postgres + an event bus and the seed for clearinghouse, EHR and payer adapters. The agent contract does not change.</p>
+          <p className="mt-3 text-[13px] text-label-2">Production swaps the in-browser store for Postgres + an event bus and the seed for clearinghouse, EHR and payer adapters. The agent contract does not change.</p>
         </Card>
       </div>
       <Card title="What was left out, on purpose">
-        <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
+        <ul className="list-disc space-y-1 pl-5 text-[15px] text-label">
           <li><b>Clinical charting.</b> Relay is PMS, not EHR. It reads clinical context through FHIR when an agent needs it (appeals) and writes nothing clinical.</li>
           <li><b>Real payer connectivity.</b> The demo simulates 270/271, 276/277 and 837/835 outcomes. Adapters are specified in the technical doc.</li>
           <li><b>Auth, multi-tenancy, server.</b> The demo is a single-tenant browser app so it can be explored without accounts. The production design is in the docs.</li>
