@@ -68,7 +68,12 @@ Eligibility, denial playbooks, credential windows and A/R aging are plain TypeSc
 ### D12. Stack: Vite, React 19, TypeScript, Tailwind v4, no state library, hash routing
 Smallest stack that produces a credible product. Hash routing because the artifact host preserves plain `#names`. No chart library: six bar charts in 15 lines of JSX were enough and keep the bundle at ~83 KB gzipped.
 
-### D13. Deployment target: Claude artifact host
+### D13. Design system: Apple HIG semantics, applied as rules, not as a dependency
+A second pass restyled the UI against Apple's Human Interface Guidelines using the rules in the open-source `apple-design-skill` (read, not installed): semantic color tokens (label, secondary label, separator, grouped and cell backgrounds, one accent) with light and dark values that follow the system appearance; a type scale with 15 px body, 13 px captions, 28 px titles; 10/14/22 px radii; no shadows or thick colored borders; a light macOS-style sidebar with the selection tinted by the accent; a segmented control for the queue's 3 states and a popup for the 7 agents; button roles where a filled button is reserved for a view's one key action, so Approve is tinted per row; status color always paired with text; 28 px minimum hit targets; reduced-motion respected; text-on-background pairs chosen for 4.5:1 in both schemes.
+
+**Rejected:** Installing the skill as a plugin (the rules are short enough to apply directly, and the repo's scripts are not needed); a dark branded sidebar (brand color was doing two jobs, status and chrome).
+
+### D14. Deployment target: Claude artifact host
 Gives a live, shareable link with no infrastructure, and is the only host where the AI drafting runs against a real model with no API key in the page.
 
 ---
