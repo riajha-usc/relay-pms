@@ -3,12 +3,13 @@ import type { ReactNode } from 'react'
 export const money = (n: number) => `$${Math.round(n).toLocaleString()}`
 export const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ')
 
+/** Grouped-list style card: cell background, hairline separator, 14px radius, no shadow. */
 export function Card({ title, right, children, className }: { title?: ReactNode; right?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={cx('rounded-xl border border-slate-200 bg-white shadow-sm', className)}>
+    <section className={cx('rounded-md border border-separator bg-cell', className)}>
       {title && (
-        <header className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-          <h2 className="text-sm font-semibold text-slate-700">{title}</h2>
+        <header className="flex items-center justify-between border-b border-separator px-4 py-3">
+          <h2 className="text-[15px] font-semibold text-label">{title}</h2>
           {right}
         </header>
       )}
@@ -17,41 +18,67 @@ export function Card({ title, right, children, className }: { title?: ReactNode;
   )
 }
 
-const TONES: Record<string, string> = {
-  green: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
-  red: 'bg-rose-50 text-rose-700 ring-rose-200',
-  amber: 'bg-amber-50 text-amber-800 ring-amber-200',
-  blue: 'bg-sky-50 text-sky-700 ring-sky-200',
-  slate: 'bg-slate-100 text-slate-600 ring-slate-200',
-  teal: 'bg-teal-50 text-teal-700 ring-teal-200',
-}
+export type Tone = 'green' | 'red' | 'amber' | 'blue' | 'slate' | 'teal'
+const TONE_VAR: Record<Tone, string> = { green: 'green', red: 'red', amber: 'orange', blue: 'blue', slate: 'gray', teal: 'blue' }
 
-export function Badge({ tone = 'slate', children }: { tone?: keyof typeof TONES; children: ReactNode }) {
-  return <span className={cx('inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset', TONES[tone])}>{children}</span>
+/** Status badge: color is always paired with the text, never the only carrier of meaning. */
+export function Badge({ tone = 'slate', children }: { tone?: Tone; children: ReactNode }) {
+  const v = TONE_VAR[tone]
+  return (
+    <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[12px] font-medium" style={{ color: `var(--${v}-text)`, background: `var(--${v}-bg)` }}>
+      {children}
+    </span>
+  )
 }
 
 export function Stat({ label, value, hint, tone }: { label: string; value: ReactNode; hint?: string; tone?: 'good' | 'bad' }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-      <div className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</div>
-      <div className={cx('mt-1 text-2xl font-semibold', tone === 'good' && 'text-emerald-700', tone === 'bad' && 'text-rose-700')}>{value}</div>
-      {hint && <div className="mt-1 text-xs text-slate-500">{hint}</div>}
+    <div className="rounded-md border border-separator bg-cell p-4">
+      <div className="text-[13px] font-medium text-label-2">{label}</div>
+      <div className="mt-1 text-[28px] font-semibold leading-[34px] tracking-tight" style={tone ? { color: tone === 'good' ? 'var(--green-text)' : 'var(--red-text)' } : undefined}>{value}</div>
+      {hint && <div className="mt-1 text-[13px] text-label-3">{hint}</div>}
     </div>
   )
 }
 
-export function Button({ children, onClick, kind = 'primary', small, disabled }: { children: ReactNode; onClick?: () => void; kind?: 'primary' | 'ghost' | 'danger'; small?: boolean; disabled?: boolean }) {
-  const base = 'inline-flex items-center gap-1 rounded-lg font-medium transition disabled:opacity-50'
-  const size = small ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-2 text-sm'
+/**
+ * Button styles follow the HIG: `prominent` (filled) is reserved for the one key
+ * action in a view; `tinted` marks the preferred choice inside a list row; `plain`
+ * is secondary; `destructive` is red text. Minimum 28px hit target (macOS default).
+ */
+export function Button({ children, onClick, kind = 'tinted', small, disabled }: { children: ReactNode; onClick?: () => void; kind?: 'prominent' | 'tinted' | 'plain' | 'destructive'; small?: boolean; disabled?: boolean }) {
+  const base = 'inline-flex items-center justify-center gap-1 rounded-sm font-medium transition-colors duration-200 ease-apple disabled:opacity-40'
+  const size = small ? 'min-h-7 px-2.5 text-[13px]' : 'min-h-8 px-3.5 text-[15px]'
   const look = {
-    primary: 'bg-teal-600 text-white hover:bg-teal-700',
-    ghost: 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50',
-    danger: 'border border-rose-200 bg-white text-rose-700 hover:bg-rose-50',
+    prominent: 'bg-accent-fill text-white hover:brightness-110',
+    tinted: 'bg-accent-tint text-accent-text hover:brightness-95',
+    plain: 'bg-fill text-label hover:brightness-95',
+    destructive: 'bg-transparent hover:bg-fill',
   }[kind]
-  return <button type="button" disabled={disabled} onClick={onClick} className={cx(base, size, look)}>{children}</button>
+  return (
+    <button type="button" disabled={disabled} onClick={onClick} className={cx(base, size, look)} style={kind === 'destructive' ? { color: 'var(--red-text)' } : undefined}>{children}</button>
+  )
 }
 
-export const STATUS_TONE: Record<string, keyof typeof TONES> = {
+/** Segmented control for 2 to 5 equal choices. */
+export function Segmented<T extends string>({ value, options, onChange }: { value: T; options: readonly T[]; onChange: (v: T) => void }) {
+  return (
+    <div role="tablist" className="inline-flex rounded-sm bg-fill p-0.5">
+      {options.map((o) => (
+        <button key={o} role="tab" aria-selected={value === o} onClick={() => onChange(o)}
+          className={cx('min-h-7 rounded-[8px] px-3 text-[13px] font-medium capitalize transition-colors duration-200 ease-apple', value === o ? 'bg-cell text-label shadow-[0_1px_2px_rgba(0,0,0,0.12)]' : 'text-label-2 hover:text-label')}>
+          {o}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export const Select = ({ value, onChange, children }: { value: string; onChange: (v: string) => void; children: ReactNode }) => (
+  <select value={value} onChange={(e) => onChange(e.target.value)} className="min-h-8 rounded-sm border border-separator bg-cell px-3 text-[13px] text-label">{children}</select>
+)
+
+export const STATUS_TONE: Record<string, Tone> = {
   scheduled: 'slate', confirmed: 'blue', 'checked-in': 'teal', completed: 'green', 'no-show': 'red', cancelled: 'amber',
   draft: 'slate', scrubbed: 'blue', submitted: 'amber', paid: 'green', denied: 'red', appealed: 'teal',
   verified: 'green', inactive: 'red', unknown: 'amber', 'needs-auth': 'red',
