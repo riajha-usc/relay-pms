@@ -7,10 +7,10 @@ function Bars({ rows, fmt = (n: number) => String(n) }: { rows: [string, number]
   return (
     <ul className="space-y-2">
       {rows.map(([label, v]) => (
-        <li key={label} className="grid grid-cols-[9rem_1fr_4.5rem] items-center gap-2 text-sm">
-          <span className="truncate text-slate-600">{label}</span>
-          <div className="h-3 rounded bg-slate-100"><div className="h-3 rounded bg-teal-600" style={{ width: `${(v / max) * 100}%` }} /></div>
-          <span className="text-right tabular-nums text-slate-700">{fmt(v)}</span>
+        <li key={label} className="grid grid-cols-[9rem_1fr_4.5rem] items-center gap-2 text-[15px]">
+          <span className="truncate text-label-2">{label}</span>
+          <div className="h-3 rounded bg-fill"><div className="h-3 rounded bg-accent-fill" style={{ width: `${(v / max) * 100}%` }} /></div>
+          <span className="text-right tabular-nums text-label">{fmt(v)}</span>
         </li>
       ))}
     </ul>
@@ -43,8 +43,8 @@ export default function Insights() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-semibold text-slate-900">Insights</h1>
-        <p className="text-sm text-slate-500">The numbers an owner checks weekly, plus what the agents did about them.</p>
+        <h1 className="text-[28px] font-bold leading-[34px] tracking-tight text-label">Insights</h1>
+        <p className="text-[15px] text-label-2">The numbers an owner checks weekly, plus what the agents did about them.</p>
       </header>
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Collections by payer (30d)"><Bars rows={byPayer} fmt={money} /></Card>
@@ -53,9 +53,9 @@ export default function Insights() {
         <Card title="Schedule utilization, next 5 days"><Bars rows={util} fmt={(n) => `${n}%`} /></Card>
         <Card title="Completed visits per week"><Bars rows={weeks} /></Card>
         <Card title="Agent impact this session">
-          <div className="text-3xl font-semibold text-emerald-700">{money(approved.reduce((n, q) => n + q.impact, 0))}</div>
-          <p className="text-sm text-slate-500">estimated revenue protected or recovered from {approved.length} approved actions</p>
-          <ul className="mt-3 space-y-1 text-sm text-slate-600">
+          <div className="text-[28px] font-bold leading-[34px] text-[var(--green-text)]">{money(approved.reduce((n, q) => n + q.impact, 0))}</div>
+          <p className="text-[15px] text-label-2">estimated revenue protected or recovered from {approved.length} approved actions</p>
+          <ul className="mt-3 space-y-1 text-[15px] text-label-2">
             {Object.entries(approved.reduce<Record<string, number>>((m, q) => ((m[q.agent] = (m[q.agent] ?? 0) + 1), m), {})).map(([a, n]) => <li key={a}>{a}: {n}</li>)}
           </ul>
         </Card>
