@@ -1,0 +1,74 @@
+import { useStore } from '../store'
+import { useLookups, fmtTime } from '../lookups'
+import { Badge, Card, STATUS_TONE, Stat, money } from '../components/ui'
+
+export default function Today() {
+  const { state } = useStore()
+  const L = useLookups()
+  const todays = state.appointments.filter((a) => a.date === state.today).sort((a, b) => a.time.localeCompare(b.time))
+  const live = todays.filter((a) => a.status !== 'cancelled')
+  const issues = live.filter((a) => a.eligibility !== 'verified').length
+  const open = state.queue.filter((q) => q.status === 'open')
+  const atRisk = open.reduce((n, q) => n + q.impact, 0)
+  const denied = state.claims.filter((c) => c.status === 'denied').reduce((n, c) => n + c.amount, 0)
+
+  return (
+    <div className="space-y-6">
+      <header>
+        <h1 className="text-2xl font-semibold text-slate-900">Good morning. Here is what needs you.</h1>
+        <p className="text-sm text-slate-500">Relay ran {state.queue.length} checks overnight across both locations. {open.length} need a decision.</p>
+      </header>
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <Stat label="Visits today" value={live.length} hint={`${live.filter((a) => a.status === 'checked-in').length} checked in`} />
+        <Stat label="Coverage issues today" value={issues} hint="unverified, inactive or needs auth" tone={issues ? 'bad' : 'good'} />
+        <Stat label="Dollars protected if approved" value={money(atRisk)} hint={`${open.length} open queue items`} tone="good" />
+        <Stat label="Denied, unworked" value={money(denied)} hint={`${state.claims.filter((c) => c.status === 'denied').length} claims`} tone={denied ? 'bad' : 'good'} />
+      </div>
+      <div className="grid gap-6 lg:grid-cols-5">
+        <Card title="Top of the queue" className="lg:col-span-2" right={<a href="#queue" className="text-xs text-teal-700 hover:underline">Open queue →</a>}>
+          <ul className="space-y-3">
+            {open.slice(0, 6).map((q) => (
+              <li key={q.id} className="flex gap-3">
+                <Badge tone={STATUS_TONE[q.severity]}>{q.severity}</Badge>
+                <div className="min-w-0">
+                  <div className="truncate text-sm font-medium text-slate-800">{q.title}</div>
+                  <div className="text-xs text-slate-500">{q.agent} · {money(q.impact)}</div>
+                </div>
+              </li>
+            ))}
+            {open.length === 0 && <li className="text-sm text-slate-500">Queue is clear. Nice.</li>}
+          </ul>
+        </Card>
+        <Card title="Today’s schedule" className="lg:col-span-3" right={<span className="text-xs text-slate-500">{state.locations.length} locations</span>}>
+          <div className="max-h-[32rem] overflow-y-auto">
+            <table className="w-full text-sm">
+              <thead className="sticky top-0 bg-white text-left text-xs uppercase tracking-wide text-slate-500">
+                <tr><th className="py-1 pr-3">Time</th><th className="pr-3">Patient</th><th className="pr-3">Provider</th><th className="pr-3">Coverage</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                {todays.map((a) => (
+                  <tr key={a.id} className="border-t border-slate-100">
+                    <td className="py-1.5 pr-3 tabular-nums text-slate-600">{fmtTime(a.time)}</td>
+                    <td className="pr-3 font-medium text-slate-800">{L.patient.get(a.patientId)?.name}</td>
+                    <td className="pr-3 text-slate-600">{L.provider.get(a.providerId)?.name}</td>
+                    <td className="pr-3"><Badge tone={STATUS_TONE[a.eligibility]}>{a.eligibility}</Badge></td>
+                    <td><Badge tone={STATUS_TONE[a.status]}>{a.status}</Badge></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      </div>
+      <Card title="Activity">
+        <ul className="space-y-1 text-sm">
+          {state.log.slice(0, 8).map((e) => (
+            <li key={e.id} className="flex gap-2 text-slate-600">
+              <span className={e.actor === 'agent' ? 'text-teal-600' : 'text-slate-400'}>{e.actor === 'agent' ? '◆' : '●'}</span>{e.text}
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </div>
+  )
+}
