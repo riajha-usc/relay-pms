@@ -1,4 +1,4 @@
-# Relay — technical documentation
+# Relay: technical documentation
 
 Written after deployment. Covers what was built, how it runs, how it was deployed, and how the production system differs.
 

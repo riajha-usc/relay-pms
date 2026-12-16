@@ -37,7 +37,7 @@ function execute(s: State, q: QueueItem): State {
     if (r.kind === 'claim' && q.agent === 'Denial Resolver')
       next = { ...next, claims: next.claims.map((c) => (c.id === r.id ? { ...c, status: q.action.startsWith('Write off') ? 'paid' : 'appealed' } : c)) }
   }
-  return log(next, 'agent', `${q.agent}: ${q.action} — ${q.title}`)
+  return log(next, 'agent', `${q.agent}: ${q.action} (${q.title})`)
 }
 
 function reducer(s: State, a: Action): State {

@@ -1,4 +1,4 @@
-# Relay — practice management that works the queue
+# Relay: practice management that works the queue
 
 A working demo and strategic pitch for a next-generation practice management system (PMS). Incumbent PMS platforms record what happened; Relay watches the record stream, proposes the next action with its reasoning and dollar impact, and executes it on one-click approval.
 

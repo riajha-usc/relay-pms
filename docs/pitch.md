@@ -1,4 +1,4 @@
-# Relay — the practice management system that works the queue
+# Relay: the practice management system that works the queue
 
 **One line.** Every PMS on the market records what happened. Relay watches the record stream, proposes the next action with its reasoning and dollar impact, and executes it the moment a human says yes.
 

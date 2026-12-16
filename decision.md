@@ -1,4 +1,4 @@
-# decision.md — Relay, a next-generation practice management system
+# decision.md: Relay, a next-generation practice management system
 
 This file records every material design decision behind Relay, why it was made, what was rejected, and how AI was used both in the product and in the process of building it.
 

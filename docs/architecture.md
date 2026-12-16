@@ -1,4 +1,4 @@
-# Relay — architecture
+# Relay architecture
 
 ![Relay architecture diagram](../public/architecture.svg)
 

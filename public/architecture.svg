@@ -11,7 +11,7 @@
       .teal{fill:#0d9488}
     </style>
   </defs>
-  <text x="24" y="32" font-size="18" class="t">Relay — architecture</text>
+  <text x="24" y="32" font-size="18" class="t">Relay architecture</text>
   <text x="24" y="50" class="s">A system of record (left) feeds an event stream; agents turn events into proposed actions; people approve; actions write back and connect outward.</text>
 
   <!-- Lane: edges -->
