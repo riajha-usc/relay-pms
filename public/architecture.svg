@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#cbd5e1;stroke-width:1.5;rx:10}
+      .lane{fill:#f8fafc;stroke:#e2e8f0;stroke-dasharray:4 4;rx:14}
+      .t{fill:#0f172a;font-weight:600}
+      .s{fill:#64748b;font-size:11px}
+      .l{fill:#475569;font-size:11px;font-weight:600;letter-spacing:.08em}
+      .arrow{stroke:#475569;stroke-width:1.5;fill:none;marker-end:url(#a)}
+      .teal{fill:#0d9488}
+    </style>
+  </defs>
+  <text x="24" y="32" font-size="18" class="t">Relay — architecture</text>
+  <text x="24" y="50" class="s">A system of record (left) feeds an event stream; agents turn events into proposed actions; people approve; actions write back and connect outward.</text>
+
+  <!-- Lane: edges -->
+  <rect x="24" y="76" width="260" height="520" class="lane"/>
+  <text x="40" y="98" class="l">CLIENTS</text>
+  <rect x="40" y="112" width="228" height="56" class="box"/><text x="56" y="136" class="t">Staff web app</text><text x="56" y="154" class="s">React · Today / Queue / Schedule / RCM</text>
+  <rect x="40" y="180" width="228" height="56" class="box"/><text x="56" y="204" class="t">Patient portal + SMS</text><text x="56" y="222" class="s">self-schedule, intake, pay, confirm</text>
+  <rect x="40" y="248" width="228" height="56" class="box"/><text x="56" y="272" class="t">Provider mobile</text><text x="56" y="290" class="s">schedule, credential renewals, approvals</text>
+  <rect x="40" y="316" width="228" height="56" class="box"/><text x="56" y="340" class="t">Public API / webhooks</text><text x="56" y="358" class="s">FHIR R4 · OAuth2 · SMART on FHIR</text>
+
+  <!-- Lane: core -->
+  <rect x="308" y="76" width="560" height="520" class="lane"/>
+  <text x="324" y="98" class="l">CORE PLATFORM (multi-tenant, per-practice encryption keys)</text>
+  <rect x="324" y="112" width="250" height="96" class="box"/>
+  <text x="340" y="136" class="t">Records service</text>
+  <text x="340" y="154" class="s">Patients · Appointments · Claims · Providers</text>
+  <text x="340" y="170" class="s">Postgres + row-level tenant isolation</text>
+  <text x="340" y="186" class="s">Every write emits an immutable event</text>
+  <rect x="602" y="112" width="250" height="96" class="box"/>
+  <text x="618" y="136" class="t">Event stream + audit log</text>
+  <text x="618" y="154" class="s">appointment.cancelled · claim.denied ·</text>
+  <text x="618" y="170" class="s">eligibility.returned · license.expiring</text>
+  <text x="618" y="186" class="s">Append-only, HIPAA audit trail by design</text>
+
+  <rect x="324" y="236" width="528" height="150" class="box" stroke="#0d9488"/>
+  <text x="340" y="260" class="t">Agent runtime <tspan class="s">(deterministic rules + Claude for language and judgment)</tspan></text>
+  <g font-size="11">
+    <rect x="340" y="274" width="160" height="40" rx="8" fill="#ccfbf1"/><text x="350" y="291" class="t">Eligibility Sentinel</text><text x="350" y="306" class="s">270/271 before the visit</text>
+    <rect x="510" y="274" width="160" height="40" rx="8" fill="#ccfbf1"/><text x="520" y="291" class="t">Denial Resolver</text><text x="520" y="306" class="s">playbooks ranked by EV</text>
+    <rect x="680" y="274" width="160" height="40" rx="8" fill="#ccfbf1"/><text x="690" y="291" class="t">Credentialing Watchdog</text><text x="690" y="306" class="s">license · DEA · enrollment</text>
+    <rect x="340" y="322" width="160" height="40" rx="8" fill="#ccfbf1"/><text x="350" y="339" class="t">Waitlist Backfill</text><text x="350" y="354" class="s">refills cancelled slots</text>
+    <rect x="510" y="322" width="160" height="40" rx="8" fill="#ccfbf1"/><text x="520" y="339" class="t">No-show Guard</text><text x="520" y="354" class="s">risk score → confirm</text>
+    <rect x="680" y="322" width="160" height="40" rx="8" fill="#ccfbf1"/><text x="690" y="339" class="t">A/R Chaser</text><text x="690" y="354" class="s">276/277 on silent claims</text>
+  </g>
+  <text x="340" y="378" class="s">Each agent: subscribes to events → proposes {title, why, action, $impact} → never executes without approval</text>
+
+  <rect x="324" y="412" width="250" height="80" class="box"/>
+  <text x="340" y="436" class="t">Work queue + approvals</text>
+  <text x="340" y="454" class="s">Human-in-the-loop · one click approve</text>
+  <text x="340" y="470" class="s">Approved → action executor → records</text>
+  <rect x="602" y="412" width="250" height="80" class="box"/>
+  <text x="618" y="436" class="t">Language layer (Claude)</text>
+  <text x="618" y="454" class="s">Appeal letters · patient messages · briefings</text>
+  <text x="618" y="470" class="s">PHI-minimized prompts, no training, logged</text>
+
+  <rect x="324" y="512" width="528" height="66" class="box"/>
+  <text x="340" y="536" class="t">Identity, policy and compliance</text>
+  <text x="340" y="554" class="s">RBAC per location/role · BAA-covered infra · encryption at rest/in transit · break-glass access · retention policies · SOC 2 controls</text>
+
+  <!-- Lane: outside -->
+  <rect x="892" y="76" width="284" height="520" class="lane"/>
+  <text x="908" y="98" class="l">INTEGRATIONS (adapters)</text>
+  <rect x="908" y="112" width="252" height="56" class="box"/><text x="924" y="136" class="t">Clearinghouse / payers</text><text x="924" y="154" class="s">X12 270/271 · 276/277 · 837 · 835</text>
+  <rect x="908" y="180" width="252" height="56" class="box"/><text x="924" y="204" class="t">Payer prior-auth APIs</text><text x="924" y="222" class="s">FHIR Da Vinci CRD / DTR / PAS (CMS-0057-F, 2027)</text>
+  <rect x="908" y="248" width="252" height="56" class="box"/><text x="924" y="272" class="t">EHR</text><text x="924" y="290" class="s">FHIR R4 read/write · HL7v2 SIU/DFT</text>
+  <rect x="908" y="316" width="252" height="56" class="box"/><text x="924" y="340" class="t">Credentialing sources</text><text x="924" y="358" class="s">NPPES · state boards · CAQH · DEA</text>
+  <rect x="908" y="384" width="252" height="56" class="box"/><text x="924" y="408" class="t">Payments + messaging</text><text x="924" y="426" class="s">card-on-file · SMS · email · e-statements</text>
+
+  <!-- arrows -->
+  <path d="M268 140 H324" class="arrow"/>
+  <path d="M574 160 H602" class="arrow"/>
+  <path d="M727 208 V236" class="arrow"/>
+  <path d="M449 386 V412" class="arrow"/>
+  <path d="M574 452 H602" class="arrow"/>
+  <path d="M324 452 C 300 452, 300 160, 324 160" class="arrow"/>
+  <path d="M852 160 H908" class="arrow"/>
+  <path d="M852 300 H908" class="arrow"/>
+  <text x="270" y="310" class="s" transform="rotate(-90 270 310)">approved actions write back</text>
+</svg>
