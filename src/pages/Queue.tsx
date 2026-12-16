@@ -3,7 +3,7 @@ import { useStore } from '../store'
 import { useLookups } from '../lookups'
 import { AGENTS } from '../agents'
 import { draft, type DraftRequest, type Mode } from '../ai/claude'
-import { Badge, Button, Card, STATUS_TONE, cx, money } from '../components/ui'
+import { Badge, Button, Card, STATUS_TONE, Segmented, Select, money } from '../components/ui'
 import type { QueueItem } from '../types'
 
 export default function Queue() {
@@ -16,23 +16,21 @@ export default function Queue() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Work queue</h1>
-          <p className="text-sm text-slate-500">Every item is a proposed action with its reasoning. Nothing runs until you approve it.</p>
+          <h1 className="text-[28px] font-bold leading-[34px] tracking-tight text-label">Work queue</h1>
+          <p className="text-[15px] text-label-2">Every item is a proposed action with its reasoning. Nothing runs until you approve it.</p>
         </div>
-        <div className="text-right text-sm text-slate-600">{items.length} items · {money(total)} at stake</div>
+        <div className="text-right text-[15px] text-label-2">{items.length} items · {money(total)} at stake</div>
       </header>
-      <div className="flex flex-wrap gap-2">
-        {(['open', 'approved', 'dismissed'] as const).map((s) => (
-          <button key={s} onClick={() => setShow(s)} className={cx('rounded-full px-3 py-1 text-xs font-medium', show === s ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200')}>{s}</button>
-        ))}
-        <span className="mx-2 border-l border-slate-200" />
-        {['all', ...AGENTS.map((a) => a.name)].map((a) => (
-          <button key={a} onClick={() => setAgent(a)} className={cx('rounded-full px-3 py-1 text-xs font-medium', agent === a ? 'bg-teal-600 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200')}>{a}</button>
-        ))}
+      <div className="flex flex-wrap items-center gap-3">
+        <Segmented value={show} options={['open', 'approved', 'dismissed'] as const} onChange={setShow} />
+        <Select value={agent} onChange={setAgent}>
+          <option value="all">All agents</option>
+          {AGENTS.map((a) => <option key={a.name} value={a.name}>{a.name}</option>)}
+        </Select>
       </div>
       <div className="space-y-3">
         {items.map((q) => <Item key={q.id} q={q} onApprove={() => dispatch({ type: 'queue/approve', id: q.id })} onDismiss={() => dispatch({ type: 'queue/dismiss', id: q.id })} />)}
-        {items.length === 0 && <Card><p className="text-sm text-slate-500">Nothing here.</p></Card>}
+        {items.length === 0 && <Card><p className="text-[15px] text-label-2">Nothing here.</p></Card>}
       </div>
     </div>
   )
@@ -52,33 +50,33 @@ function Item({ q, onApprove, onDismiss }: { q: QueueItem; onApprove: () => void
     setMode(r.mode); setBusy(false)
   }
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    <article className="rounded-md border border-separator bg-cell p-4">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={STATUS_TONE[q.severity]}>{q.severity}</Badge>
-            <span className="text-xs text-slate-500">{q.agent}</span>
-            <span className="text-xs text-slate-400">· est. {money(q.impact)}</span>
+            <span className="text-[13px] text-label-2">{q.agent}</span>
+            <span className="text-[13px] text-label-3">· est. {money(q.impact)}</span>
           </div>
-          <h3 className="mt-1 font-medium text-slate-900">{q.title}</h3>
-          <p className="mt-1 text-sm text-slate-600"><span className="font-medium text-slate-700">Why:</span> {q.rationale}</p>
-          <p className="mt-1 text-sm text-slate-600"><span className="font-medium text-slate-700">Proposed:</span> {q.action}</p>
+          <h3 className="mt-1 font-medium text-label">{q.title}</h3>
+          <p className="mt-1 text-[15px] text-label-2"><span className="font-medium text-label">Why:</span> {q.rationale}</p>
+          <p className="mt-1 text-[15px] text-label-2"><span className="font-medium text-label">Proposed:</span> {q.action}</p>
         </div>
         {q.status === 'open' && (
           <div className="flex shrink-0 flex-col gap-2">
-            <Button onClick={onApprove}>Approve</Button>
-            {req && <Button kind="ghost" onClick={onDraft} disabled={busy}>{busy ? 'Drafting…' : q.draft ? 'Redraft' : 'Draft with AI'}</Button>}
-            <Button kind="danger" onClick={onDismiss}>Dismiss</Button>
+            <Button kind="tinted" onClick={onApprove}>Approve</Button>
+            {req && <Button kind="plain" onClick={onDraft} disabled={busy}>{busy ? 'Drafting…' : q.draft ? 'Redraft' : 'Draft with AI'}</Button>}
+            <Button kind="destructive" onClick={onDismiss}>Dismiss</Button>
           </div>
         )}
       </div>
       {q.draft && (
-        <div className="mt-3 rounded-lg bg-slate-50 p-3">
-          <div className="mb-1 flex items-center justify-between text-xs text-slate-500">
+        <div className="mt-3 rounded-sm bg-fill p-3">
+          <div className="mb-1 flex items-center justify-between text-[13px] text-label-2">
             <span>Draft {mode === 'claude' ? '· written by Claude' : mode === 'template' ? '· template (Claude unavailable here)' : ''}</span>
             <button className="hover:underline" onClick={() => navigator.clipboard?.writeText(q.draft!).catch(() => {})}>Copy</button>
           </div>
-          <pre className="whitespace-pre-wrap font-sans text-sm text-slate-700">{q.draft}</pre>
+          <pre className="whitespace-pre-wrap font-sans text-[15px] text-label">{q.draft}</pre>
         </div>
       )}
     </article>
