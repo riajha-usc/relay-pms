@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useStore } from '../store'
 import { useLookups, fmtDate, fmtTime } from '../lookups'
-import { Badge, Card, STATUS_TONE, cx, money } from '../components/ui'
+import { Card, Dot, STATUS_TONE, cx, money } from '../components/ui'
 
 export default function Patients() {
   const { state } = useStore()
@@ -18,22 +18,22 @@ export default function Patients() {
     <div className="grid gap-6 lg:grid-cols-5">
       <div className="space-y-4 lg:col-span-3">
         <header>
-          <h1 className="text-[28px] font-bold leading-[34px] tracking-tight text-label">Patients</h1>
+          <h1 className="text-[26px] font-semibold leading-8 tracking-tight text-label">Patients</h1>
           <p className="text-[15px] text-label-2">{state.patients.length} active patients</p>
         </header>
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or member ID" className="w-full rounded-sm border border-separator bg-cell px-3 py-2 text-[15px]" />
         <div className="overflow-hidden rounded-md border border-separator bg-cell">
           <table className="w-full text-[15px]">
-            <thead className="bg-grouped text-left text-[13px] font-medium text-label-2">
-              <tr><th className="px-3 py-2">Name</th><th>Payer</th><th>Balance</th><th>No-show risk</th><th>Last visit</th></tr>
+            <thead className="text-left text-[13px] text-label-3">
+              <tr className="border-b border-separator"><th className="px-3 py-2">Name</th><th>Payer</th><th>Balance</th><th>No-show risk</th><th>Last visit</th></tr>
             </thead>
             <tbody>
               {list.map((x) => (
                 <tr key={x.id} onClick={() => setSel(x.id)} className={cx('cursor-pointer border-t border-separator hover:bg-fill', sel === x.id && 'bg-accent-tint')}>
-                  <td className="px-3 py-2 font-medium text-label">{x.name}</td>
+                  <td className="px-3 py-2.5 text-label">{x.name}</td>
                   <td className="text-label-2">{x.payer}</td>
                   <td className={x.balance ? 'text-[var(--red-text)]' : 'text-label-2'}>{money(x.balance)}</td>
-                  <td><Badge tone={x.noShowRisk > 0.45 ? 'red' : x.noShowRisk > 0.2 ? 'amber' : 'green'}>{Math.round(x.noShowRisk * 100)}%</Badge></td>
+                  <td><Dot tone={x.noShowRisk > 0.45 ? 'red' : x.noShowRisk > 0.2 ? 'amber' : 'green'}>{Math.round(x.noShowRisk * 100)}%</Dot></td>
                   <td className="text-label-2">{x.lastVisit}</td>
                 </tr>
               ))}
@@ -63,7 +63,7 @@ export default function Patients() {
                 {appts.map((a) => (
                   <li key={a.id} className="flex items-center justify-between">
                     <span className="text-label">{fmtDate(a.date)} {fmtTime(a.time)} · {a.type}</span>
-                    <Badge tone={STATUS_TONE[a.status]}>{a.status}</Badge>
+                    <Dot tone={STATUS_TONE[a.status]}>{a.status}</Dot>
                   </li>
                 ))}
               </ul>
@@ -73,7 +73,7 @@ export default function Patients() {
                 {claims.map((c) => (
                   <li key={c.id} className="flex items-center justify-between">
                     <span className="text-label">{c.dos} · CPT {c.cpt} · {money(c.amount)}</span>
-                    <Badge tone={STATUS_TONE[c.status]}>{c.status}</Badge>
+                    <Dot tone={STATUS_TONE[c.status]}>{c.status}</Dot>
                   </li>
                 ))}
                 {claims.length === 0 && <li className="text-label-2">No claims.</li>}

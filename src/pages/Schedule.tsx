@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useStore } from '../store'
 import { useLookups, fmtDate, fmtTime } from '../lookups'
 import { addDays } from '../data/random'
-import { Badge, STATUS_TONE, cx } from '../components/ui'
+import { Dot, STATUS_TONE, cx } from '../components/ui'
 import type { ApptStatus } from '../types'
 
 const STATUSES: ApptStatus[] = ['scheduled', 'confirmed', 'checked-in', 'completed', 'no-show', 'cancelled']
@@ -21,7 +21,7 @@ export default function Schedule() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[28px] font-bold leading-[34px] tracking-tight text-label">Schedule</h1>
+          <h1 className="text-[26px] font-semibold leading-8 tracking-tight text-label">Schedule</h1>
           <p className="text-[15px] text-label-2">{appts.length} visits · {open} open slots the Waitlist Backfill agent is working</p>
         </div>
         <select value={loc} onChange={(e) => setLoc(e.target.value)} className="rounded-sm border border-separator bg-cell px-3 py-1.5 text-[15px]">
@@ -48,13 +48,13 @@ export default function Schedule() {
                 <li key={a.id} className={cx('px-3 py-2', a.status === 'cancelled' && 'bg-[var(--orange-bg)]')}>
                   <div className="flex items-center justify-between">
                     <span className="text-[13px] tabular-nums text-label-2">{fmtTime(a.time)} · {a.minutes}m</span>
-                    <Badge tone={STATUS_TONE[a.eligibility]}>{a.eligibility}</Badge>
+                    <Dot tone={STATUS_TONE[a.eligibility]}>{a.eligibility}</Dot>
                   </div>
                   <div className="truncate text-[15px] font-medium text-label">{a.status === 'cancelled' ? 'Open slot' : L.patient.get(a.patientId)?.name}</div>
                   <div className="flex items-center justify-between">
                     <span className="text-[13px] text-label-2">{a.type}</span>
                     <select value={a.status} onChange={(e) => dispatch({ type: 'appt/status', id: a.id, status: e.target.value as ApptStatus })}
-                      className="rounded border border-separator bg-cell px-1 py-0.5 text-[11px] text-label-2">
+                      className="min-h-6 rounded-[6px] border border-separator bg-cell px-1 text-[12px] text-label-2">
                       {STATUSES.map((s) => <option key={s}>{s}</option>)}
                     </select>
                   </div>
