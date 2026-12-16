@@ -12,7 +12,7 @@ Written after deployment. Covers what was built, how it runs, how it was deploye
 | Capabilities declared | `sample` (lets the page ask Claude to draft appeals and messages; the viewer is asked for consent on first use) |
 | Visibility | Private to the owner until shared from the artifact's Share menu on claude.ai |
 | Files served | `index.html`, `assets/index-*.css`, `assets/index-*.js`, `architecture.svg` |
-| Versions | v1 initial; v2 declared `sample`; v3 HIG design pass (semantic tokens, system dark mode) |
+| Versions | v1 initial; v2 declared `sample`; v3 HIG design pass (semantic tokens, system dark mode); v4 polish (dot status, icons, queue card layout) |
 | Bundle | ~267 KB JS (83 KB gzipped), ~19 KB CSS |
 
 Deploy procedure (repeatable):
