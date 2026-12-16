@@ -14,7 +14,7 @@ export default function Revenue() {
   const outstanding = c.filter((x) => ['submitted', 'denied', 'appealed'].includes(x.status))
   const ar = outstanding.reduce((n, x) => n + x.amount, 0)
   const daysAR = outstanding.length ? Math.round(outstanding.reduce((n, x) => n + daysBetween(x.dos, state.today), 0) / outstanding.length) : 0
-  const adjudicated = c.filter((x) => ['paid', 'denied', 'appealed'].includes(x.status)).length
+  const adjudicated = c.filter((x) => !['draft', 'scrubbed'].includes(x.status)).length
   const denialRate = adjudicated ? Math.round((c.filter((x) => x.status === 'denied' || x.status === 'appealed').length / adjudicated) * 100) : 0
   const collected = c.reduce((n, x) => n + x.paid, 0)
 

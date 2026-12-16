@@ -21,7 +21,7 @@ export function makeAppointments(today: string, patients: Patient[], providers: 
         const past = d < 0
         const r = rnd()
         const status = past ? (r < 0.11 ? 'no-show' : r < 0.17 ? 'cancelled' : 'completed')
-          : d === 0 && time < '11:00' ? 'checked-in' : rnd() < 0.6 ? 'confirmed' : 'scheduled'
+          : r < 0.06 ? 'cancelled' : d === 0 && time < '11:00' ? 'checked-in' : rnd() < 0.6 ? 'confirmed' : 'scheduled'
         const e = rnd()
         const eligibility: Eligibility = past ? 'verified' : e < 0.78 ? 'verified' : e < 0.88 ? 'unknown' : e < 0.95 ? 'inactive' : 'needs-auth'
         out.push({
@@ -58,7 +58,7 @@ export function makeClaims(today: string, appts: Appointment[], patients: Patien
       const r = rnd()
       let status: Claim['status'] = 'submitted'
       if (age < 2) status = r < 0.5 ? 'draft' : 'scrubbed'
-      else if (r < 0.12) status = 'denied'
+      else if (r < 0.08) status = 'denied'
       else if (age > 10 && r < 0.75) status = 'paid'
       const denial = status === 'denied' ? pick(DENIALS) : undefined
       return {
