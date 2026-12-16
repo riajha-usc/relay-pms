@@ -12,7 +12,8 @@ Written after deployment. Covers what was built, how it runs, how it was deploye
 | Capabilities declared | `sample` (lets the page ask Claude to draft appeals and messages; the viewer is asked for consent on first use) |
 | Visibility | Private to the owner until shared from the artifact's Share menu on claude.ai |
 | Files served | `index.html`, `assets/index-*.css`, `assets/index-*.js`, `architecture.svg` |
-| Bundle | ~266 KB JS (83 KB gzipped), ~21 KB CSS |
+| Versions | v1 initial; v2 declared `sample`; v3 HIG design pass (semantic tokens, system dark mode) |
+| Bundle | ~267 KB JS (83 KB gzipped), ~19 KB CSS |
 
 Deploy procedure (repeatable):
 
@@ -23,6 +24,10 @@ npm run build
 Then publish the four files in `dist/` to the artifact (same slug, `base_version` = current live version). The build uses `base: './'` so asset paths are relative and work on any static host, including GitHub Pages or an S3 bucket, with no changes.
 
 Verification performed: every page, the Draft-with-AI flow and the Approve flow were exercised in a browser against the dev server, and the production bundle was served with `vite preview` and checked. The published link itself requires a claude.ai sign-in to view, so the in-session browser could not open it; the owner should open it once to confirm and to grant the AI-drafting consent prompt.
+
+## Design system
+
+`src/index.css` defines semantic tokens after Apple's HIG (label, label-2, label-3, separator, grouped, cell, fill, accent, accent-fill, accent-text, accent-tint, plus paired text/background colors for green, red, orange, blue, gray status) with light and dark values under `prefers-color-scheme`, exposed to Tailwind through `@theme inline`. Radii are 10/14/22 px, body text 15 px, captions 13 px, titles 28 px. `src/components/ui.tsx` encodes button roles (prominent, tinted, plain, destructive), a segmented control, and a popup select. No shadows, no brand color on chrome, 28 px minimum hit targets, reduced motion respected.
 
 ## Running locally
 
