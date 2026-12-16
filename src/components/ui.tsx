@@ -35,7 +35,7 @@ export function Badge({ tone = 'slate', children }: { tone?: Tone; children: Rea
 export function Dot({ tone = 'slate', children }: { tone?: Tone; children: ReactNode }) {
   const v = TONE_VAR[tone]
   return (
-    <span className="inline-flex items-center gap-1.5 text-[13px] text-label-2">
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] text-label-2">
       <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: `var(--${v}-dot)` }} />
       {children}
     </span>

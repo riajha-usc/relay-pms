@@ -56,7 +56,7 @@ export default function Today() {
               <tbody className="divide-y divide-separator">
                 {todays.map((a) => (
                   <tr key={a.id} className={a.status === 'cancelled' ? 'opacity-50' : undefined}>
-                    <td className="px-4 py-2 tabular-nums text-label-2">{fmtTime(a.time)}</td>
+                    <td className="whitespace-nowrap px-4 py-2 tabular-nums text-label-2">{fmtTime(a.time)}</td>
                     <td className="py-2 pr-3 text-label">{L.patient.get(a.patientId)?.name}</td>
                     <td className="py-2 pr-3 text-label-2">{L.provider.get(a.providerId)?.name}</td>
                     <td className="py-2 pr-3"><Dot tone={STATUS_TONE[a.eligibility]}>{a.eligibility}</Dot></td>
