@@ -12,7 +12,7 @@ type Action =
   | { type: 'claim/status'; id: string; status: Claim['status'] }
   | { type: 'reset' }
 
-const KEY = 'relay-pms-v1'
+const KEY = 'relay-pms-v2' // bumped when the seed shape changes so old saved state is discarded
 let evn = 1
 const log = (s: State, actor: 'user' | 'agent', text: string): State => ({
   ...s, log: [{ id: `ev-${Date.now()}-${evn++}`, at: s.today, actor, text }, ...s.log].slice(0, 200),
