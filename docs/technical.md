@@ -6,7 +6,8 @@ Written after deployment. Covers what was built, how it runs, how it was deploye
 
 | Item | Value |
 |---|---|
-| Live demo | https://claude.ai/artifact/EYuauNpxPDJiADg5KSBNm4 |
+| Live demo (Vercel) | https://relay-pms.vercel.app (neutral domain, no sign-in; AI drafts use templates until `ANTHROPIC_API_KEY` is set in the Vercel project) |
+| Live demo (Claude artifact) | https://claude.ai/artifact/EYuauNpxPDJiADg5KSBNm4 (real Claude drafting; viewers may need a claude.ai sign-in) |
 | Host | Claude artifact host (static files, sandboxed frame, content security policy) |
 | Artifact slug | `6dbb440c-d996-42f2-a049-cf5ad2c1a3cf` |
 | Capabilities declared | `sample` (lets the page ask Claude to draft appeals and messages; the viewer is asked for consent on first use) |

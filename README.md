@@ -4,7 +4,7 @@ A working demo and strategic pitch for a next-generation practice management sys
 
 ## Explore
 
-- **Live demo (Vercel):** pending, updated after deployment
+- **Live demo (Vercel):** https://relay-pms.vercel.app
 - **Live demo (Claude artifact, with real AI drafting):** https://claude.ai/artifact/EYuauNpxPDJiADg5KSBNm4
 - **Run locally:**
 
