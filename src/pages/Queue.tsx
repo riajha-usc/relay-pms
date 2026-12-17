@@ -3,7 +3,7 @@ import { useStore } from '../store'
 import { useLookups } from '../lookups'
 import { AGENTS } from '../agents'
 import { draft, type DraftRequest, type Mode } from '../ai/claude'
-import { Button, Card, Segmented, Select, cx, money } from '../components/ui'
+import { Button, Card, Segmented, Select, cx, hue, money } from '../components/ui'
 import { Icon } from '../components/icons'
 import type { QueueItem } from '../types'
 
@@ -60,7 +60,7 @@ function Item({ q, onApprove, onDismiss }: { q: QueueItem; onApprove: () => void
           <h3 className="text-[15px] font-semibold leading-5 text-label">{q.title}</h3>
           <span className="shrink-0 text-[13px] tabular-nums text-label-2">{money(q.impact)}</span>
         </div>
-        <div className="mt-0.5 text-[13px] text-label-3">{q.agent} · {q.severity} priority</div>
+        <div className="mt-0.5 flex items-center gap-1.5 text-[13px] text-label-3"><span className="h-2 w-2 rounded-sm" style={{ background: hue(q.agent) }} />{q.agent} · {q.severity} priority</div>
         <dl className="mt-3 grid gap-x-3 gap-y-1 text-[15px] leading-5 sm:grid-cols-[auto_1fr]">
           <dt className="text-label-3">Why</dt><dd className="text-label-2">{q.rationale}</dd>
           <dt className="text-label-3">Action</dt><dd className="text-label">{q.action}</dd>

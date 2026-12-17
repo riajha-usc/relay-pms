@@ -2,6 +2,7 @@ import { useStore } from '../store'
 import { useLookups, fmtTime } from '../lookups'
 import { Card, Dot, Stat, money, type Tone } from '../components/ui'
 import { committedMl } from '../agents/scanInventory'
+import { Icon } from '../components/icons'
 
 const JOB_TONE: Record<string, Tone> = { queued: 'slate', printing: 'blue', 'post-processing': 'amber', done: 'green', failed: 'red' }
 
@@ -30,10 +31,10 @@ export default function Production() {
         <p className="mt-1 text-[15px] text-label-2">SprintRay printers, resin and chairside cases, planned together with the schedule.</p>
       </header>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Stat label="Prints today" value={todayJobs.length} hint={`${todayJobs.filter((j) => j.status === 'queued').length} still queued`} />
-        <Stat label="Print success (30d)" value={`${successRate}%`} hint={`${past.filter((j) => j.status === 'failed').length} failed of ${past.length}`} tone={successRate < 93 ? 'bad' : 'good'} />
-        <Stat label="Printed revenue (30d)" value={money(printedRevenue)} hint={`${printed.length} cases`} tone="good" />
-        <Stat label="Material spend (30d)" value={money(materialSpend)} hint={`${printedRevenue ? Math.round((materialSpend / printedRevenue) * 100) : 0}% of printed revenue`} />
+        <Stat label="Prints today" value={todayJobs.length} hint={`${todayJobs.filter((j) => j.status === 'queued').length} still queued`} tone="warm" icon={<Icon name="production" size={18} />} />
+        <Stat label="Print success (30d)" value={`${successRate}%`} hint={`${past.filter((j) => j.status === 'failed').length} failed of ${past.length}`} tone={successRate < 93 ? 'bad' : 'good'} icon={<Icon name="check" size={18} />} />
+        <Stat label="Printed revenue (30d)" value={money(printedRevenue)} hint={`${printed.length} cases`} tone="good" icon={<Icon name="revenue" size={18} />} />
+        <Stat label="Material spend (30d)" value={money(materialSpend)} hint={`${printedRevenue ? Math.round((materialSpend / printedRevenue) * 100) : 0}% of printed revenue`} tone="info" icon={<Icon name="insights" size={18} />} />
       </div>
       <div className="grid gap-4 lg:grid-cols-5">
         <Card title="Today’s print schedule" className="lg:col-span-3">

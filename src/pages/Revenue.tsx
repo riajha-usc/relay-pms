@@ -2,6 +2,7 @@ import { useStore } from '../store'
 import { useLookups } from '../lookups'
 import { daysBetween } from '../data/random'
 import { Badge, Button, Card, STATUS_TONE, Stat, money } from '../components/ui'
+import { Icon } from '../components/icons'
 import type { ClaimStatus } from '../types'
 
 const STAGES: ClaimStatus[] = ['draft', 'scrubbed', 'submitted', 'denied', 'appealed', 'paid']
@@ -25,10 +26,10 @@ export default function Revenue() {
         <p className="text-[15px] text-label-2">Claims move left to right. Denials are worked by expected recovery, not arrival order.</p>
       </header>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Stat label="Outstanding A/R" value={money(ar)} hint={`${outstanding.length} claims`} />
-        <Stat label="Days in A/R" value={daysAR} hint="target < 35" tone={daysAR > 35 ? 'bad' : 'good'} />
-        <Stat label="Denial rate" value={`${denialRate}%`} hint="industry 10–15%" tone={denialRate > 10 ? 'bad' : 'good'} />
-        <Stat label="Collected (30d)" value={money(collected)} tone="good" />
+        <Stat label="Outstanding A/R" value={money(ar)} hint={`${outstanding.length} claims`} tone="info" icon={<Icon name="revenue" size={18} />} />
+        <Stat label="Days in A/R" value={daysAR} hint="target < 35" tone={daysAR > 35 ? 'bad' : 'good'} icon={<Icon name="schedule" size={18} />} />
+        <Stat label="Denial rate" value={`${denialRate}%`} hint="industry 10–15%" tone={denialRate > 10 ? 'bad' : 'good'} icon={<Icon name="x" size={18} />} />
+        <Stat label="Collected (30d)" value={money(collected)} tone="good" icon={<Icon name="check" size={18} />} />
       </div>
       <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(6, minmax(11rem, 1fr))' }}>
         {STAGES.map((s) => {

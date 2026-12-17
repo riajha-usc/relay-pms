@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useStore } from '../store'
 import { useLookups, fmtDate, fmtTime } from '../lookups'
-import { Card, Dot, STATUS_TONE, cx, money } from '../components/ui'
+import { Avatar, Card, Dot, STATUS_TONE, cx, money } from '../components/ui'
 
 export default function Patients() {
   const { state } = useStore()
@@ -30,10 +30,10 @@ export default function Patients() {
             <tbody>
               {list.map((x) => (
                 <tr key={x.id} onClick={() => setSel(x.id)} className={cx('cursor-pointer border-t border-separator hover:bg-fill', sel === x.id && 'bg-accent-tint')}>
-                  <td className="px-3 py-2.5 text-label">{x.name}</td>
+                  <td className="px-3 py-2 text-label"><span className="flex items-center gap-2.5"><Avatar name={x.name} size={28} />{x.name}</span></td>
                   <td className="text-label-2">{x.payer}</td>
                   <td className={x.balance ? 'text-[var(--red-text)]' : 'text-label-2'}>{money(x.balance)}</td>
-                  <td><Dot tone={x.noShowRisk > 0.45 ? 'red' : x.noShowRisk > 0.2 ? 'amber' : 'green'}>{Math.round(x.noShowRisk * 100)}%</Dot></td>
+                  <td><span className="flex items-center gap-2"><span className="h-1.5 w-16 overflow-hidden rounded-full bg-fill"><span className="block h-full rounded-full" style={{ width: `${Math.round(x.noShowRisk * 100)}%`, background: x.noShowRisk > 0.45 ? 'var(--red-dot)' : x.noShowRisk > 0.2 ? 'var(--orange-dot)' : 'var(--green-dot)' }} /></span><span className="text-[13px] tabular-nums text-label-2">{Math.round(x.noShowRisk * 100)}%</span></span></td>
                   <td className="text-label-2">{x.lastVisit}</td>
                 </tr>
               ))}
@@ -42,9 +42,9 @@ export default function Patients() {
         </div>
       </div>
       <div className="lg:col-span-2">
-        {!p ? <Card><p className="text-[15px] text-label-2">Select a patient to see their 360° view.</p></Card> : (
+        {!p ? <Card><div className="py-8 text-center"><div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-accent-tint text-accent-text"><span className="text-[18px] font-bold">360°</span></div><p className="text-[15px] text-label-2">Select a patient to see coverage, visits, claims and what Relay is working on for them.</p></div></Card> : (
           <div className="space-y-4">
-            <Card title={p.name}>
+            <Card title={<span className="flex items-center gap-2"><Avatar name={p.name} size={28} />{p.name}</span>}>
               <dl className="grid grid-cols-2 gap-y-1 text-[15px]">
                 <dt className="text-label-2">DOB</dt><dd>{p.dob}</dd>
                 <dt className="text-label-2">Phone</dt><dd>{p.phone}</dd>
