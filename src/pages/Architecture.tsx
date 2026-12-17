@@ -17,6 +17,14 @@ export default function Architecture() {
         <h1 className="text-[26px] font-semibold leading-8 tracking-tight text-label">How Relay works</h1>
         <p className="text-[15px] text-label-2">Architecture of the demo you are using and of the production system it is designed to become.</p>
       </header>
+      <Card title="Why SprintRay should back this">
+        <ul className="grid gap-3 text-[15px] sm:grid-cols-2">
+          <li><b>Lock-in.</b> Practices rarely switch PMS. If the PMS is where the printer lives, leaving SprintRay printers or resins means leaving the PMS too.</li>
+          <li><b>Recurring revenue.</b> A printer is sold once; Relay is per-provider SaaS with add-ons that ship through the same queue.</li>
+          <li><b>Data moat.</b> Front-desk data joined to chairside data (scans, print success, resin, chair time) is a dataset no standalone PMS can build.</li>
+          <li><b>Distribution.</b> Every printer installation is a PMS sales conversation with a practice that has just chosen to produce in-house.</li>
+        </ul>
+      </Card>
       <Card title="Architecture diagram">
         <img src="architecture.svg" alt="Relay architecture: clients, core platform with records, event stream, agent runtime, work queue, language layer, and integration adapters" className="w-full rounded-sm border border-separator" />
       </Card>
