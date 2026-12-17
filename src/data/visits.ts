@@ -4,7 +4,7 @@ import { procedures } from './production'
 
 // Weighted mix: hygiene and exams dominate, printed procedures are a steady minority.
 const MIX = ['D1110', 'D1110', 'D0120', 'D0120', 'D0274', 'D2392', 'D2392', 'D2740', 'D2740', 'D9944', 'D6190', 'D2799', 'D7140', 'D8090']
-const SLOTS = ['08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00']
+const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`
 
 export function makeAppointments(today: string, patients: Patient[], providers: Provider[]): Appointment[] {
   const out: Appointment[] = []
@@ -14,12 +14,12 @@ export function makeAppointments(today: string, patients: Patient[], providers: 
     const dow = new Date(date + 'T12:00:00').getDay()
     if (dow === 0 || dow === 6) continue
     for (const prov of providers) {
-      const used = new Set<string>()
-      const count = int(7, 12)
-      for (let i = 0; i < count; i++) {
-        const time = pick(SLOTS)
-        if (used.has(time)) continue
-        used.add(time)
+      // Walk the day sequentially so visits never overlap; lunch 12:00 to 13:00; occasional gaps.
+      let clock = 8 * 60
+      while (clock < 16 * 60 + 30) {
+        if (clock >= 12 * 60 && clock < 13 * 60) { clock = 13 * 60; continue }
+        if (rnd() < 0.15) { clock += 15; continue }
+        const time = hhmm(clock)
         const past = d < 0
         const r = rnd()
         const status = past ? (r < 0.11 ? 'no-show' : r < 0.17 ? 'cancelled' : 'completed')
@@ -36,6 +36,7 @@ export function makeAppointments(today: string, patients: Patient[], providers: 
           date, time, minutes: proc.minutes,
           type: proc.name, cdt: proc.cdt, status, eligibility,
         })
+        clock += proc.minutes + (rnd() < 0.5 ? 0 : 15)
       }
     }
   }
