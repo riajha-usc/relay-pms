@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useStore } from './store'
 import { cx } from './components/ui'
 import { Icon } from './components/icons'
+import { TOUR_KEY } from './components/Tour'
 import Today from './pages/Today'
 import Schedule from './pages/Schedule'
 import Patients from './pages/Patients'
@@ -79,7 +80,7 @@ export default function App() {
         {!collapsed && (
           <div className="px-5 py-4 text-[12px] text-label-3">
             Demo data · {state.today}
-            <button className="ml-2 min-h-7 text-accent-text hover:underline" onClick={() => dispatch({ type: 'reset' })}>Reset</button>
+            <button className="ml-2 min-h-7 text-accent-text hover:underline" onClick={() => { try { localStorage.removeItem(TOUR_KEY) } catch { /* ignore */ } dispatch({ type: 'reset' }); location.hash = 'today' }}>Reset</button>
           </div>
         )}
       </aside>

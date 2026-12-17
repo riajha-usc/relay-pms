@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Icon } from './icons'
 
-const KEY = 'relay-tour-dismissed'
+export const TOUR_KEY = 'relay-tour-dismissed'
+const KEY = TOUR_KEY
 const STEPS: [string, string, string][] = [
   ['Open the Work Queue', 'Nine agents have already run. Each item says what they found, why it matters and what they propose.', '#queue'],
   ['Draft an appeal with AI', 'On a Denial Resolver item, click Draft with AI. Claude writes the letter; you review it.', '#queue'],
@@ -11,8 +12,14 @@ const STEPS: [string, string, string][] = [
 /** A short, dismissible walkthrough so a first-time viewer experiences the loop in a minute. */
 export default function Tour() {
   const [hidden, setHidden] = useState(() => { try { return localStorage.getItem(KEY) === '1' } catch { return false } })
-  if (hidden) return null
   const dismiss = () => { setHidden(true); try { localStorage.setItem(KEY, '1') } catch { /* ignore */ } }
+  const show = () => { setHidden(false); try { localStorage.removeItem(KEY) } catch { /* ignore */ } }
+  if (hidden)
+    return (
+      <div className="flex justify-end">
+        <button onClick={show} className="inline-flex min-h-7 items-center gap-1 text-[13px] text-accent-text hover:underline"><Icon name="play" size={12} />Show the one-minute walkthrough</button>
+      </div>
+    )
   return (
     <section className="rounded-md border border-separator bg-cell p-4">
       <div className="flex items-start justify-between gap-4">
