@@ -6,39 +6,22 @@ Written after deployment. Covers what was built, how it runs, how it was deploye
 
 | Item | Value |
 |---|---|
-| Live demo (Vercel) | https://relay-pms.vercel.app (neutral domain, no sign-in; AI drafts use templates until `ANTHROPIC_API_KEY` is set in the Vercel project) |
-| Live demo (Claude artifact) | https://claude.ai/artifact/EYuauNpxPDJiADg5KSBNm4 (real Claude drafting; viewers may need a claude.ai sign-in) |
-| Host | Claude artifact host (static files, sandboxed frame, content security policy) |
-| Artifact slug | `6dbb440c-d996-42f2-a049-cf5ad2c1a3cf` |
-| Capabilities declared | `sample` (lets the page ask Claude to draft appeals and messages; the viewer is asked for consent on first use) |
-| Visibility | Private to the owner until shared from the artifact's Share menu on claude.ai |
-| Files served | `index.html`, `assets/index-*.css`, `assets/index-*.js`, `architecture.svg` |
-| Versions | v1 initial; v2 declared `sample`; v3 HIG design pass; v4 polish; v5 diagram redraw; v6 SprintRay production layer (printers, resin, scans, three new agents, Production page, collapsible sidebar, walkthrough) |
-| Bundle | ~267 KB JS (83 KB gzipped), ~19 KB CSS |
+| Live demo | https://relay-pms.vercel.app |
+| Host | Vercel: static build output plus one serverless function (`api/draft.ts`) |
+| AI drafting | `/api/draft` calls the Claude API with `ANTHROPIC_API_KEY` from the Vercel project's environment (Secret type). The key is never in the repo or the browser. Without it the endpoint returns 503 and the app uses template drafts, labelled as such |
+| Files uploaded | `src/`, `api/`, `public/`, `index.html`, `vite.config.ts`, `package.json`, `package-lock.json`, the tsconfig files and `vercel.json`. `.vercelignore` keeps docs, decision.md, README, `.claude` and local tooling out |
+| Files served | The built `dist/` output (HTML, CSS, JS, `architecture.svg`) and the function |
+| Bundle | ~300 KB JS (~92 KB gzipped), ~22 KB CSS |
 
-### Vercel (alternative, neutral domain)
-
-`vercel.json` and `api/draft.ts` are included. Deploy with the Vercel CLI after a one-time login in your own terminal:
+Deploy (repeatable, after a one-time `npx vercel login` in your own terminal):
 
 ```bash
-npx vercel login
+npx vercel --prod --yes
 ```
 
-```bash
-npx vercel --prod
-```
+The build uses `base: './'` so asset paths are relative and the same `dist/` runs on any static host (GitHub Pages, S3) with no changes; only the AI endpoint is Vercel-specific.
 
-For real Claude drafts on Vercel, add `ANTHROPIC_API_KEY` in the Vercel project settings (Environment Variables). The key never enters the repo or the browser; `api/draft.ts` reads it server-side and the app calls `/api/draft`. Without the key the endpoint returns 503 and the app falls back to template drafts, labelled as such.
-
-Deploy procedure for the artifact host (repeatable):
-
-```bash
-npm run build
-```
-
-Then publish the four files in `dist/` to the artifact (same slug, `base_version` = current live version). The build uses `base: './'` so asset paths are relative and work on any static host, including GitHub Pages or an S3 bucket, with no changes.
-
-Verification performed: every page, the Draft-with-AI flow and the Approve flow were exercised in a browser against the dev server, and the production bundle was served with `vite preview` and checked. The published link itself requires a claude.ai sign-in to view, so the in-session browser could not open it; the owner should open it once to confirm and to grant the AI-drafting consent prompt.
+Verification performed: every page, the Draft-with-AI flow and the Approve flow were exercised in a browser against the dev server and the production bundle; the live Vercel URL was opened after each deploy and the endpoint was checked with curl.
 
 ## Design system
 
