@@ -40,7 +40,7 @@ export default function Architecture() {
             <li><b>Agents</b> ({AGENTS.length}) run as pure functions over the state on every change: <code className="text-[13px]">runAgents(state) → QueueItem[]</code>.</li>
             <li><b>Queue</b> ranks proposals by severity and expected dollar impact.</li>
             <li><b>Approve</b> dispatches to the store, which executes the side effect (verify eligibility, confirm visit, backfill slot, appeal claim) and appends to the audit log.</li>
-            <li><b>Claude</b> drafts appeal letters and patient messages when the app runs inside a Claude artifact; elsewhere a template stands in so nothing blocks.</li>
+            <li><b>Claude</b> drafts appeal letters and patient messages through a server-side endpoint; without it a template stands in so nothing blocks.</li>
           </ol>
           <p className="mt-3 text-[13px] text-label-2">Production swaps the in-browser store for Postgres + an event bus and the seed for clearinghouse, EHR and payer adapters. The agent contract does not change.</p>
         </Card>

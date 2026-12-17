@@ -11,8 +11,7 @@ A working demo and strategic pitch for a next-generation practice management sys
 
 ## Explore
 
-- **Live demo (Vercel):** https://relay-pms.vercel.app
-- **Live demo (Claude artifact, with real AI drafting):** https://claude.ai/artifact/EYuauNpxPDJiADg5KSBNm4
+- **Live demo:** https://relay-pms.vercel.app
 - **Run locally:**
 
 ```bash
@@ -92,7 +91,7 @@ The diagram with every component is rendered inside the app under **How It Works
 - **Stack:** Vite 8, React 19, TypeScript, Tailwind v4, hash routing, no state library. About 90 KB gzipped.
 - **State:** a reducer holds the practice; after every change `runAgents(state)` recomputes the queue, matching prior decisions by title so approvals and dismissals survive. State persists in localStorage and resets with one click.
 - **Data:** a seeded random generator produces the same practice on every load (2 locations, 5 providers, 5 printers, 5 resins, 120 patients, about 5 weeks of visits with CDT procedures, print jobs, scans and claims), dated to the viewer's current day.
-- **AI adapter:** `src/ai/claude.ts` tries the artifact host's Claude capability, then a server endpoint (`api/draft.ts` on Vercel, key held server-side), then a template. Prompts carry only the fields a document needs.
+- **AI adapter:** `src/ai/claude.ts` calls a server endpoint (`api/draft.ts`, key held server-side on Vercel) and falls back to a template, labelled as such. Prompts carry only the fields a document needs.
 - **Design system:** semantic color tokens with light and dark values that follow the system appearance, a measured type scale, 10/14/22 px radii, no shadows, status shown as a dot plus text, a filled button reserved for a view's one key action.
 
 ## Build

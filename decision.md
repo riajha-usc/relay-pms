@@ -76,7 +76,7 @@ The agent contract `run(state) → Proposal[]` is identical in the browser and o
 Printer conflicts, resin arithmetic, denial playbooks and credential windows are plain TypeScript a compliance officer can read, unit-test and replay.
 
 ### D14. AI adapter with a mandatory fallback
-`src/ai/claude.ts` calls Claude through the artifact host's `sample` capability, a Vercel endpoint when deployed there, or a template. The product never blocks on the model and the UI labels the source.
+`src/ai/claude.ts` calls Claude through a server-side endpoint when one is available, or falls back to a template. The product never blocks on the model and the UI labels the source.
 
 ### D15. Stack: Vite, React 19, TypeScript, Tailwind v4, hash routing, no state library
 Smallest stack that yields a credible product. Bundle is about 85 KB gzipped.
@@ -84,8 +84,8 @@ Smallest stack that yields a credible product. Bundle is about 85 KB gzipped.
 ### D16. Design system: Apple HIG semantics applied as rules
 Semantic tokens with light and dark values following the system, a measured type scale, 10/14/22 px radii, no shadows, status as dot plus text, a filled button reserved for a view's one key action, a collapsible sidebar with a top-left toggle. The open-source `apple-design-skill` was read, not installed.
 
-### D17. Deployment: Claude artifact host first, Vercel ready
-The artifact host gives a live link with real Claude drafting and no key in the page. A `vercel.json` and `api/draft.ts` are included so the same build deploys to a neutral domain with one login; on Vercel, drafting uses an `ANTHROPIC_API_KEY` set in the project settings, never in the repo.
+### D17. Deployment: Vercel, with the key server-side
+The demo is deployed to a neutral domain with no sign-in. `vercel.json` and `api/draft.ts` make drafting work with an `ANTHROPIC_API_KEY` set as a secret in the project settings, never in the repo or the browser. `.vercelignore` restricts the upload to what the build needs. The same static build runs on any host; only the endpoint is host-specific.
 
 ---
 
@@ -109,13 +109,13 @@ The work ran as five phases. In each, the author acted as architect and reviewer
 
 **Phase 1: thesis and research.** Input was a vendor comparison video and the open brief. The author's framing question was "what does the next generation actually change?", not "what features are missing?". Claude ran web research on 2026 RCM trends, CMS-0057-F, denial economics and staffing surveys; the author weighted MGMA, HFMA, CMS and the Veradigm and Edge surveys over vendor marketing. Decision: system of action, one queue, human approval (D1, D5, D6).
 
-**Phase 2: core build.** Data model, deterministic seed, six agents, queue execution, seven pages, Claude drafting through the artifact host with a template fallback. Decision: pure, deterministic agents for anything touching money (D13); AI only for language (D14). Browser verification found two bugs that were fixed before the first deployment: an inflated denial rate (wrong denominator) and approved items vanishing from the queue.
+**Phase 2: core build.** Data model, deterministic seed, six agents, queue execution, seven pages, Claude drafting through a pluggable adapter with a template fallback. Decision: pure, deterministic agents for anything touching money (D13); AI only for language (D14). Browser verification found two bugs that were fixed before the first deployment: an inflated denial rate (wrong denominator) and approved items vanishing from the queue.
 
 **Phase 3: design.** The author judged the first UI generic and asked for an external HIG ruleset to be applied; Claude read the ruleset rather than installing it (D16). The author then reviewed screenshots, called the lists clumsy, and drove a second pass: pill badges became dot status, queue cards got a severity bar and a single action row, the sidebar got icons and a collapsible toggle, and the diagram was redrawn after the author spotted overflowing labels. A third pass, again from the author's screenshots, added a brand accent, a time-grid scheduler, tinted stat tiles, avatars and coloured charts.
 
 **Phase 4: the SprintRay pivot.** The brief was sharpened mid-build: hardware-aware, production-native, with a business case for SprintRay. The author decided the thesis would absorb the hardware rather than be replaced by it (D4): printers, resins, print recipes, scans and CDT codes entered the model; three agents and a Production page were added without changing the architecture. Verification found two more bugs: a random pick evaluated inside a find predicate, and negative resin days-left.
 
-**Phase 5: deployment and documentation.** The author chose a neutral Vercel domain over the Claude-hosted link for judges, restricted exactly which files leave the machine, kept the API key out of the repo and out of the tool's view, and asked for the decision log to answer the judging criteria directly. Claude wrote the deployment configuration, the server-side draft endpoint and the documents; the author reviewed and redirected the wording.
+**Phase 5: deployment and documentation.** The author chose a neutral Vercel domain for judges, restricted exactly which files leave the machine, kept the API key out of the repo and out of the tool's view, and asked for the decision log to answer the judging criteria directly. Claude wrote the deployment configuration, the server-side draft endpoint and the documents; the author reviewed and redirected the wording.
 
 **What AI was not trusted with.** Dollar-impact formulas, denial odds, print recipes and chair-cost assumptions are explicit constants with comments that a reader can argue with. Numbers in the pitch are attributed to sources. No model output decides what to flag or what it is worth.
 

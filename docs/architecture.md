@@ -67,5 +67,5 @@ flowchart LR
 | In-browser reducer + localStorage | Postgres + event bus, workers |
 | `runAgents(state)` on every change | Agents subscribed to event topics |
 | Seeded PRNG data | Clearinghouse, EHR, credentialing adapters |
-| `sample` capability on the artifact host | Claude API under BAA with logging |
+| Serverless draft endpoint with a demo key | Claude API under BAA with logging, per-tenant |
 | Hash routes, single tenant | Auth, RBAC, multi-tenant routing |

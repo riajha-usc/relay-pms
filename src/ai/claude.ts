@@ -1,6 +1,6 @@
 /**
- * AI adapter. When the app runs inside a Claude artifact, drafts come from Claude
- * via the `sample` capability. Anywhere else (local dev, static host) a
+ * AI adapter. Drafts come from Claude through a server-side endpoint (/api/draft)
+ * or, inside a Claude-hosted preview, the host's own capability. Anywhere else a
  * deterministic template produces the same shape, so the product never blocks
  * on the model. Nothing here is auto-sent: every draft lands in the queue for a
  * human to approve.
