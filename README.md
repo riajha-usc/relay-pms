@@ -2,6 +2,13 @@
 
 A working demo and strategic pitch for a next-generation practice management system (PMS) built for SprintRay dental practices. Incumbent PMS platforms record what happened. Relay watches the schedule, the chairside printers, the scanners and the claims, proposes the next action with its reasoning and dollar impact, and executes it on one-click approval.
 
+## Why SprintRay should back this
+
+- **Lock-in.** Practices almost never switch PMS because migrating patient records is painful. If the PMS is where the printer lives, leaving SprintRay printers or resins means leaving the PMS too.
+- **Recurring revenue on top of hardware.** A printer is sold once. Relay is per-provider SaaS, with add-ons (AI design hand-off, claims processing, resin auto-replenishment) that ship through the same queue.
+- **A data moat no standalone PMS can build.** Front-desk data (eligibility, approvals, no-shows, denials) joined to chairside data (scans, print success, resin, chair time) is the only dataset that can predict which cases to print in-house, which claims will deny, and what a practice really earns per procedure. Dentrix and Open Dental cannot see the printer; SprintRay cannot see the schedule. Relay sees both.
+- **Distribution already exists.** Every printer installation is a PMS sales conversation with a practice that has just chosen to produce in-house.
+
 ## Explore
 
 - **Live demo (Vercel):** https://relay-pms.vercel.app
