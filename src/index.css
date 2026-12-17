@@ -13,10 +13,15 @@
   --bg-grouped: #f2f2f7;
   --bg-cell: #ffffff;
   --fill: rgba(120, 120, 128, 0.12);
-  --accent: #007aff;
-  --accent-fill: #0071ec;
-  --accent-text: #0062ce;
-  --accent-tint: rgba(0, 122, 255, 0.12);
+  --accent: #ff5a1f;
+  --accent-fill: #e8491a;
+  --accent-text: #c23c12;
+  --accent-tint: rgba(255, 90, 31, 0.12);
+  --ink: #0b1220;
+  --ink-2: #1e293b;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.05);
+  /* categorical palette for charts and schedule blocks */
+  --c1: #2563eb; --c2: #059669; --c3: #d97706; --c4: #7c3aed; --c5: #db2777; --c6: #0d9488; --c7: #ea580c;
   --green-text: #1b6b35; --green-bg: rgba(52, 199, 89, 0.16);
   --red-text: #b3261e; --red-bg: rgba(255, 59, 48, 0.14);
   --orange-text: #8a4b00; --orange-bg: rgba(255, 149, 0, 0.18);
@@ -33,10 +38,14 @@
     --bg-grouped: #000000;
     --bg-cell: #1c1c1e;
     --fill: rgba(120, 120, 128, 0.24);
-    --accent: #0a84ff;
-    --accent-fill: #0974df;
-    --accent-text: #3f9eff;
-    --accent-tint: rgba(10, 132, 255, 0.2);
+    --accent: #ff6a3d;
+    --accent-fill: #ff5a1f;
+    --accent-text: #ff8a5c;
+    --accent-tint: rgba(255, 106, 61, 0.2);
+    --ink: #0b1220;
+    --ink-2: #111827;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.35);
+    --c1: #60a5fa; --c2: #34d399; --c3: #fbbf24; --c4: #a78bfa; --c5: #f472b6; --c6: #2dd4bf; --c7: #fb923c;
     --green-text: #4cd964; --green-bg: rgba(48, 209, 88, 0.2);
     --red-text: #ff6961; --red-bg: rgba(255, 69, 58, 0.2);
     --orange-text: #ffb340; --orange-bg: rgba(255, 159, 10, 0.2);
@@ -61,6 +70,8 @@
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 22px;
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
   --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
@@ -78,6 +89,8 @@ button, select, input { font: inherit; }
 a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 table { border-collapse: collapse; }
 th { font-weight: 500; }
+.card { box-shadow: var(--shadow); }
+.hero { background: linear-gradient(135deg, var(--ink) 0%, var(--ink-2) 60%, #1e3a5f 100%); }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: var(--fill); border-radius: 4px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

@@ -6,7 +6,7 @@ export const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).jo
 /** Grouped-list style card: cell background, hairline separator, 14px radius, no shadow. */
 export function Card({ title, right, children, className }: { title?: ReactNode; right?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={cx('rounded-md border border-separator bg-cell', className)}>
+    <section className={cx('card rounded-md border border-separator bg-cell', className)}>
       {title && (
         <header className="flex items-center justify-between border-b border-separator px-4 py-3">
           <h2 className="text-[15px] font-semibold text-label">{title}</h2>
@@ -42,13 +42,31 @@ export function Dot({ tone = 'slate', children }: { tone?: Tone; children: React
   )
 }
 
-export function Stat({ label, value, hint, tone }: { label: string; value: ReactNode; hint?: string; tone?: 'good' | 'bad' }) {
+const STAT_TINT: Record<string, string> = { good: 'var(--green-bg)', bad: 'var(--red-bg)', info: 'var(--blue-bg)', warm: 'var(--accent-tint)' }
+const STAT_INK: Record<string, string> = { good: 'var(--green-text)', bad: 'var(--red-text)', info: 'var(--blue-text)', warm: 'var(--accent-text)' }
+
+/** Stat tile: tinted icon disc, large tabular figure, one-line hint. */
+export function Stat({ label, value, hint, tone, icon }: { label: string; value: ReactNode; hint?: string; tone?: 'good' | 'bad' | 'info' | 'warm'; icon?: ReactNode }) {
   return (
-    <div className="rounded-md border border-separator bg-cell p-4">
-      <div className="text-[13px] text-label-2">{label}</div>
-      <div className="mt-1 text-[26px] font-semibold leading-8 tracking-tight tabular-nums" style={tone ? { color: tone === 'good' ? 'var(--green-text)' : 'var(--red-text)' } : undefined}>{value}</div>
-      {hint && <div className="mt-0.5 truncate text-[13px] text-label-3">{hint}</div>}
+    <div className="card flex items-start gap-3 rounded-md border border-separator bg-cell p-4">
+      {icon && <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ background: STAT_TINT[tone ?? 'info'], color: STAT_INK[tone ?? 'info'] }}>{icon}</span>}
+      <div className="min-w-0">
+        <div className="text-[13px] text-label-2">{label}</div>
+        <div className="mt-0.5 text-[26px] font-bold leading-8 tracking-tight tabular-nums text-label">{value}</div>
+        {hint && <div className="truncate text-[13px] text-label-3">{hint}</div>}
+      </div>
     </div>
+  )
+}
+
+const HUES = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)', 'var(--c7)']
+export const hue = (key: string) => HUES[[...key].reduce((n, ch) => n + ch.charCodeAt(0), 0) % HUES.length]
+
+/** Initials avatar with a stable colour per name. */
+export function Avatar({ name, size = 32 }: { name: string; size?: number }) {
+  const initials = name.replace(/,.*$/, '').replace(/^Dr\. /, '').split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase()
+  return (
+    <span className="inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white" style={{ width: size, height: size, fontSize: size * 0.38, background: hue(name) }} aria-hidden="true">{initials}</span>
   )
 }
 
