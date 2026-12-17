@@ -48,13 +48,28 @@ function template(r: DraftRequest): string {
   return `${c.situation} Recommended: ${c.action}.`
 }
 
-export async function draft(r: DraftRequest, onText?: (t: string) => void): Promise<{ text: string; mode: Mode }> {
-  const sample = await getSample()
-  if (!sample) return { text: template(r), mode: 'template' }
+/** On a Vercel deployment, /api/draft holds the key server-side. Anywhere without it, this returns null fast. */
+async function viaEndpoint(p: string): Promise<string | null> {
   try {
-    const res = await sample(prompt(r), { modelTier: 'quick', onText: (p) => onText?.(p.text) })
-    return { text: res.text.trim(), mode: 'claude' }
+    const res = await fetch('/api/draft', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt: p }), signal: AbortSignal.timeout(25000) })
+    if (!res.ok) return null
+    const data = (await res.json()) as { text?: string }
+    return typeof data.text === 'string' && data.text.trim() ? data.text.trim() : null
   } catch {
-    return { text: template(r), mode: 'template' }
+    return null
   }
+}
+
+export async function draft(r: DraftRequest, onText?: (t: string) => void): Promise<{ text: string; mode: Mode }> {
+  const p = prompt(r)
+  const sample = await getSample()
+  if (sample) {
+    try {
+      const res = await sample(p, { modelTier: 'quick', onText: (x) => onText?.(x.text) })
+      return { text: res.text.trim(), mode: 'claude' }
+    } catch { /* fall through to the endpoint, then the template */ }
+  }
+  const remote = await viaEndpoint(p)
+  if (remote) return { text: remote, mode: 'claude' }
+  return { text: template(r), mode: 'template' }
 }
