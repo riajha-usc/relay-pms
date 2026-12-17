@@ -115,3 +115,7 @@ npm run build
 ```
 
 The output in `dist/` is a static site that runs on any host.
+
+## License
+
+Copyright (c) 2026 Ria Jha. All rights reserved. Shared for review and evaluation only; see LICENSE.
