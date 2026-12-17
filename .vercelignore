@@ -1,0 +1,10 @@
+# Only what the build and the API function need goes to Vercel.
+.claude
+.git
+.gitignore
+.oxlintrc.json
+docs
+decision.md
+README.md
+node_modules
+dist
