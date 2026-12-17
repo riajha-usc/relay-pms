@@ -6,7 +6,8 @@ const PRINCIPLES: [string, string][] = [
   ['Human approves, software executes', 'Agents never send, submit or write off anything on their own. Every proposal sits in one queue with Approve and Dismiss. Approval executes the action and logs it.'],
   ['Prevent denials upstream', 'Most denials start at the front desk: eligibility, auth, demographics. The highest-leverage agents run before the visit, not after the 835 comes back.'],
   ['Deterministic where it matters, AI where it helps', 'Money and eligibility logic is plain code you can audit. Claude writes the language: appeals, patient texts, briefings. The product works with the model turned off.'],
-  ['Integration as adapters', 'Clearinghouse X12, payer FHIR prior-auth APIs (CMS-0057-F, January 2027), EHR FHIR R4 and credentialing sources are adapters behind one event bus, not bespoke projects.'],
+  ['Hardware is a resource, not an integration', 'A printer has a location, a model, a status and a timeline of jobs, like a chair. Procedures carry their print recipe, so scheduling a crown is a capacity question the agents can answer.'],
+  ['Integration as adapters', 'SprintRay cloud, clearinghouse X12, payer FHIR prior-auth APIs (CMS-0057-F, January 2027), EHR FHIR R4 and credentialing sources are adapters behind one event bus, not bespoke projects.'],
 ]
 
 export default function Architecture() {
@@ -27,7 +28,7 @@ export default function Architecture() {
         </Card>
         <Card title="The loop, in this demo">
           <ol className="list-decimal space-y-2 pl-5 text-[15px] text-label">
-            <li><b>Records</b> are seeded deterministically: 2 locations, 5 providers, 120 patients, ~5 weeks of visits and the claims they produced.</li>
+            <li><b>Records</b> are seeded deterministically: 2 locations, 5 providers, 5 SprintRay printers, 5 resins, 120 patients, ~5 weeks of visits with CDT procedures, print jobs, scans and claims.</li>
             <li><b>Agents</b> ({AGENTS.length}) run as pure functions over the state on every change: <code className="text-[13px]">runAgents(state) → QueueItem[]</code>.</li>
             <li><b>Queue</b> ranks proposals by severity and expected dollar impact.</li>
             <li><b>Approve</b> dispatches to the store, which executes the side effect (verify eligibility, confirm visit, backfill slot, appeal claim) and appends to the audit log.</li>
@@ -38,8 +39,8 @@ export default function Architecture() {
       </div>
       <Card title="What was left out, on purpose">
         <ul className="list-disc space-y-1 pl-5 text-[15px] text-label">
-          <li><b>Clinical charting.</b> Relay is PMS, not EHR. It reads clinical context through FHIR when an agent needs it (appeals) and writes nothing clinical.</li>
-          <li><b>Real payer connectivity.</b> The demo simulates 270/271, 276/277 and 837/835 outcomes. Adapters are specified in the technical doc.</li>
+          <li><b>Clinical charting and CAD design.</b> Relay is PMS, not EHR and not a design tool. It reads clinical context through FHIR and schedules the printed output of SprintRay's design software.</li>
+          <li><b>Real payer and SprintRay cloud connectivity.</b> The demo simulates 270/271, 276/277, 837/835, printer status, resin usage and scan events. Adapters are specified in the technical doc.</li>
           <li><b>Auth, multi-tenancy, server.</b> The demo is a single-tenant browser app so it can be explored without accounts. The production design is in the docs.</li>
           <li><b>Autonomous execution.</b> Deliberately. Trust is earned by a queue that is right, not by an agent that acts alone.</li>
         </ul>

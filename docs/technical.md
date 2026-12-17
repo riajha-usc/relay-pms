@@ -12,10 +12,24 @@ Written after deployment. Covers what was built, how it runs, how it was deploye
 | Capabilities declared | `sample` (lets the page ask Claude to draft appeals and messages; the viewer is asked for consent on first use) |
 | Visibility | Private to the owner until shared from the artifact's Share menu on claude.ai |
 | Files served | `index.html`, `assets/index-*.css`, `assets/index-*.js`, `architecture.svg` |
-| Versions | v1 initial; v2 declared `sample`; v3 HIG design pass (semantic tokens, system dark mode); v4 polish (dot status, icons, queue card layout) |
+| Versions | v1 initial; v2 declared `sample`; v3 HIG design pass; v4 polish; v5 diagram redraw; v6 SprintRay production layer (printers, resin, scans, three new agents, Production page, collapsible sidebar, walkthrough) |
 | Bundle | ~267 KB JS (83 KB gzipped), ~19 KB CSS |
 
-Deploy procedure (repeatable):
+### Vercel (alternative, neutral domain)
+
+`vercel.json` and `api/draft.ts` are included. Deploy with the Vercel CLI after a one-time login in your own terminal:
+
+```bash
+npx vercel login
+```
+
+```bash
+npx vercel --prod
+```
+
+For real Claude drafts on Vercel, add `ANTHROPIC_API_KEY` in the Vercel project settings (Environment Variables). The key never enters the repo or the browser; `api/draft.ts` reads it server-side and the app calls `/api/draft`. Without the key the endpoint returns 503 and the app falls back to template drafts, labelled as such.
+
+Deploy procedure for the artifact host (repeatable):
 
 ```bash
 npm run build
@@ -50,7 +64,8 @@ src/
   data/
     random.ts         seeded PRNG, name/payer lists, date helpers
     people.ts         locations, providers (with credential dates), patients
-    visits.ts         appointments (±3 weeks), claims derived from completed visits, waitlist
+    visits.ts         appointments (±3 weeks, CDT procedures), claims with material cost, waitlist
+    production.ts     SprintRay printers, resins, CDT procedures with print recipes, print jobs, scans
     index.ts          seed(): assembles State for the viewer's current date
   agents/
     types.ts          Agent interface: run(state) → Proposal[]
@@ -58,10 +73,15 @@ src/
     schedule.ts       Waitlist Backfill, No-show Guard
     revenue.ts        Denial Resolver (playbooks by denial code), A/R Chaser
     credentialing.ts  Credentialing Watchdog
+    production.ts     Print Capacity Planner (printer conflicts, resin, wash/cure in the chair block)
+    scanInventory.ts  Scan to Claim, Resin Inventory, committedMl() helper
     index.ts          runAgents(): merges proposals, preserves decisions, ranks
   ai/claude.ts        draft(): Claude via `sample` capability, template fallback
   components/ui.tsx   Card, Badge, Stat, Button, status→tone map
-  pages/              Today, Queue, Schedule, Patients, Revenue, Insights, Settings, Architecture
+  pages/              Today, Queue, Schedule, Patients, Production, Revenue, Insights, Settings, Architecture
+  components/Tour.tsx one-minute walkthrough card
+api/draft.ts          Vercel serverless endpoint calling the Claude API (key server-side)
+vercel.json           Vercel build config
 public/architecture.svg
 docs/                 pitch, architecture, this file
 decision.md           design decisions and AI usage
@@ -71,7 +91,7 @@ decision.md           design decisions and AI usage
 `StoreProvider` holds a `State` in a reducer. The queue is derived: after every action, `runAgents(state)` recomputes proposals and matches them by title to prior items so approved and dismissed decisions survive. Decided items whose trigger has cleared (an appealed claim) are retained for history. State persists to `localStorage` under `relay-pms-v1` and is discarded when the calendar date changes so the demo is always "today".
 
 ### Approval executor
-`execute(state, item)` in `store.tsx` maps an approved item to its side effect by agent: verify eligibility, confirm a visit, book a waitlisted patient into a cancelled slot, move a claim to `appealed` (or `paid` for a recommended write-off). Each execution appends an `EventLog` entry attributed to the agent. Dismissals are logged to the user.
+`execute(state, item)` in `store.tsx` maps an approved item to its side effect by agent: verify eligibility, confirm a visit, book a waitlisted patient into a cancelled slot, move a claim to `appealed` (or `paid` for a recommended write-off), move a print job to a free printer, attach a scan and create its CDT claim with material cost, or add ordered resin to stock. Each execution appends an `EventLog` entry attributed to the agent. Dismissals are logged to the user.
 
 ### Agent contract
 ```ts
@@ -95,7 +115,8 @@ Plain `#name` hash routes (`today`, `queue`, `schedule`, `patients`, `revenue`, 
 | Events | Append-only `events` table + outbox to a stream (NATS JetStream or Kafka); audit log is a projection |
 | Agents | Workers subscribing to topics; identical modules to `src/agents`; replayable against history for backtesting |
 | Model | Claude API under BAA; prompts carry only required fields; outputs and approver stored as events |
-| Clearinghouse | X12 270/271, 276/277, 837P, 835 via a clearinghouse API (Change/Availity/Waystar class) |
+| SprintRay cloud | Adapter subscribing to printer status, job lifecycle, resin consumption and scan-captured events; writes reservations back |
+| Clearinghouse | X12 270/271, 276/277, 837D, 835 via a dental clearinghouse API |
 | Prior auth | FHIR Da Vinci CRD/DTR/PAS client ahead of CMS-0057-F's January 2027 payer deadline |
 | EHR | FHIR R4 read (Encounter, Condition, DocumentReference for appeals), HL7v2 SIU/DFT where FHIR write is absent |
 | Credentialing | NPPES and state board scrapers/APIs, CAQH ProView, DEA registration lookups |
