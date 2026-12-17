@@ -30,7 +30,7 @@ export const scanToClaim: Agent = {
       out.push({
         agent: this.name, severity: 'medium' as const, impact: proc?.fee ?? 0,
         refs: [{ kind: 'scan' as const, id: scan.id }, { kind: 'appointment' as const, id: a.id }, { kind: 'patient' as const, id: p.id }],
-        title: `${scan.device} scan for ${p.name} (${proc?.name ?? a.type}) is not on the chart yet`,
+        title: `${scan.device} scan for ${p.name} (${(proc?.name ?? a.type).replace(' (printed)', '')}) is not on the chart yet`,
         rationale: `Captured ${scan.capturedAt}. ${hasClaim ? 'A claim exists but has no scan attached.' : `No claim yet. Treatment plan maps to ${a.cdt} at $${proc?.fee ?? 0}${material ? `, material cost $${material} (${proc!.print!.ml} ml ${resin!.name})` : ''}.`} Payers deny ${a.cdt} without the attachment (CO-16).`,
         action: hasClaim ? 'Attach scan to the chart and the open claim' : `Attach scan and create claim ${a.cdt} with the scan as supporting documentation`,
       })

@@ -40,7 +40,7 @@ export const printCapacityPlanner: Agent = {
         const alt = s.printers.find((x) => x.id !== printer.id && x.locationId === a.locationId && x.model === print.model && x.status !== 'maintenance' && !printerBusy(s, x.id, a.date, start, end, job.id))
         out.push({
           agent: this.name, severity: 'high' as const, impact: proc.fee, refs,
-          title: `${proc.name} for ${p.name} ${when}: ${printer.name} is ${printer.status === 'maintenance' ? 'down for maintenance' : 'already booked'} at ${job.start}`,
+          title: `${proc.name.replace(' (printed)', '')} for ${p.name} ${when}: ${printer.name} is ${printer.status === 'maintenance' ? 'down for maintenance' : 'already booked'} at ${job.start}`,
           rationale: `The ${print.model} job needs ${print.printMinutes} min print + ${print.postMinutes} min wash/cure. ${alt ? `${alt.name} is free in that window.` : 'No other printer of this model is free; the visit would run over or become a two-visit procedure.'}`,
           action: alt ? `Move the job to ${alt.name} and keep the chair block` : `Offer the patient the next free slot or convert to a lab-made restoration`,
         })
@@ -50,7 +50,7 @@ export const printCapacityPlanner: Agent = {
       if (r.mlOnHand - committed < 0)
         out.push({
           agent: this.name, severity: 'high' as const, impact: proc.fee, refs: [...refs, { kind: 'resin' as const, id: r.id }],
-          title: `${proc.name} for ${p.name} ${when}: not enough ${r.name} for all queued jobs`,
+          title: `${proc.name.replace(' (printed)', '')} for ${p.name} ${when}: not enough ${r.name} for all queued jobs`,
           rationale: `${r.mlOnHand} ml on hand, ${committed} ml committed to queued jobs. This case would be the one that runs dry.`,
           action: 'Expedite a resin order and hold the slot; reschedule if delivery misses',
         })

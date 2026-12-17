@@ -30,6 +30,7 @@ const read = (): Route => {
   const h = location.hash.replace('#', '') as Route
   return ROUTES.some((r) => r[0] === h) ? h : 'today'
 }
+const SHORT: Partial<Record<Route, string>> = { queue: 'Queue', architecture: 'How', production: 'Prod' }
 const SIDEBAR_KEY = 'relay-sidebar'
 const readCollapsed = () => { try { return localStorage.getItem(SIDEBAR_KEY) === 'collapsed' } catch { return false } }
 
@@ -68,9 +69,9 @@ export default function App() {
                 collapsed ? 'min-h-14 flex-col items-center justify-center gap-1 px-1 text-[10px]' : 'min-h-8 items-center gap-2.5 px-3 text-[15px]',
                 route === id ? 'bg-accent-tint font-medium text-accent-text' : 'text-label hover:bg-fill')}>
               <Icon name={id} size={collapsed ? 22 : 17} className={route === id ? 'text-accent' : 'text-label-2'} />
-              <span className={collapsed ? 'leading-none' : 'flex-1'}>{collapsed && id === 'architecture' ? 'How' : label}</span>
+              <span className={collapsed ? 'leading-none' : 'flex-1'}>{collapsed ? SHORT[id] ?? label : label}</span>
               {id === 'queue' && open > 0 && (
-                <span className={cx('rounded-full bg-accent-fill px-1.5 py-0.5 text-[10px] font-semibold leading-none text-white', collapsed && 'absolute right-2 top-2')}>{open}</span>
+                <span className={cx('rounded-full bg-accent-fill px-1.5 py-0.5 text-[10px] font-semibold leading-none text-white', collapsed && 'absolute right-1.5 top-1 px-1 text-[9px]')}>{open}</span>
               )}
             </a>
           ))}
