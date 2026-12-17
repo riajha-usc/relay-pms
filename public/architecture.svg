@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 654" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 700" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="13">
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#636366"/></marker>
     <style>
@@ -12,10 +12,10 @@
     </style>
   </defs>
   <text x="24" y="32" font-size="18" class="t">Relay architecture</text>
-  <text x="24" y="50" class="s">Records emit events. Agents turn events into proposed actions. People approve. Approved actions write back and reach payers, EHRs and patients through adapters.</text>
+  <text x="24" y="50" class="s">Records and SprintRay devices emit events. Agents turn events into proposed actions. People approve. Approved actions write back and reach payers, printers and patients through adapters.</text>
 
   <!-- Lane: clients (24..274) -->
-  <rect x="24" y="76" width="250" height="550" class="lane"/>
+  <rect x="24" y="76" width="250" height="598" class="lane"/>
   <text x="40" y="98" class="l">CLIENTS</text>
   <rect x="40" y="112" width="218" height="56" class="box"/><text x="56" y="136" class="t">Staff web app</text><text x="56" y="154" class="s">React · queue, schedule, RCM</text>
   <rect x="40" y="180" width="218" height="56" class="box"/><text x="56" y="204" class="t">Patient portal + SMS</text><text x="56" y="222" class="s">self-schedule, intake, pay, confirm</text>
@@ -23,7 +23,7 @@
   <rect x="40" y="316" width="218" height="56" class="box"/><text x="56" y="340" class="t">Public API and webhooks</text><text x="56" y="358" class="s">FHIR R4 · OAuth2 · SMART on FHIR</text>
 
   <!-- Lane: core (294..914) -->
-  <rect x="294" y="76" width="620" height="550" class="lane"/>
+  <rect x="294" y="76" width="620" height="598" class="lane"/>
   <text x="310" y="98" class="l">CORE PLATFORM · multi-tenant, per-practice encryption keys</text>
   <rect x="310" y="112" width="290" height="96" class="box"/>
   <text x="326" y="136" class="t">Records service</text>
@@ -32,11 +32,11 @@
   <text x="326" y="186" class="s">Every write emits an immutable event</text>
   <rect x="616" y="112" width="282" height="96" class="box"/>
   <text x="632" y="136" class="t">Event stream + audit log</text>
-  <text x="632" y="154" class="s">appointment.cancelled · claim.denied</text>
-  <text x="632" y="170" class="s">eligibility.returned · license.expiring</text>
+  <text x="632" y="154" class="s">appointment.cancelled · claim.denied · scan.captured</text>
+  <text x="632" y="170" class="s">print.failed · resin.level · license.expiring</text>
   <text x="632" y="186" class="s">Append-only: the HIPAA audit trail by design</text>
 
-  <rect x="310" y="236" width="588" height="176" class="box" stroke="#0071ec"/>
+  <rect x="310" y="236" width="588" height="224" class="box" stroke="#0071ec"/>
   <text x="326" y="260" class="t">Agent runtime <tspan class="s" font-weight="400">deterministic rules; Claude for language only</tspan></text>
   <g font-size="11">
     <rect x="326" y="274" width="180" height="40" class="chip"/><text x="336" y="291" class="t">Eligibility Sentinel</text><text x="336" y="306" class="s">270/271 before the visit</text>
@@ -45,41 +45,46 @@
     <rect x="326" y="322" width="180" height="40" class="chip"/><text x="336" y="339" class="t">Waitlist Backfill</text><text x="336" y="354" class="s">refills cancelled slots</text>
     <rect x="520" y="322" width="180" height="40" class="chip"/><text x="530" y="339" class="t">No-show Guard</text><text x="530" y="354" class="s">risk score, then confirm</text>
     <rect x="714" y="322" width="180" height="40" class="chip"/><text x="724" y="339" class="t">A/R Chaser</text><text x="724" y="354" class="s">276/277 on silent claims</text>
+    <rect x="326" y="370" width="180" height="40" class="chip"/><text x="336" y="387" class="t">Print Capacity Planner</text><text x="336" y="402" class="s">printer, resin, wash/cure time</text>
+    <rect x="520" y="370" width="180" height="40" class="chip"/><text x="530" y="387" class="t">Scan to Claim</text><text x="530" y="402" class="s">scan → chart → CDT claim + cost</text>
+    <rect x="714" y="370" width="180" height="40" class="chip"/><text x="724" y="387" class="t">Resin Inventory</text><text x="724" y="402" class="s">days left from cloud usage</text>
   </g>
-  <text x="326" y="382" class="s">Agents subscribe to events and propose {title, why, action, $impact}.</text>
-  <text x="326" y="398" class="s">Nothing executes without approval.</text>
+  <text x="326" y="430" class="s">Agents subscribe to events and propose {title, why, action, $impact}.</text>
+  <text x="326" y="446" class="s">Nothing executes without approval.</text>
 
-  <rect x="310" y="440" width="290" height="80" class="box"/>
-  <text x="326" y="464" class="t">Work queue + approvals</text>
-  <text x="326" y="482" class="s">Human in the loop, one click to approve</text>
-  <text x="326" y="498" class="s">Approved: executor writes back to records</text>
-  <rect x="616" y="440" width="282" height="80" class="box"/>
-  <text x="632" y="464" class="t">Language layer (Claude)</text>
-  <text x="632" y="482" class="s">Appeals · patient messages · briefings</text>
-  <text x="632" y="498" class="s">PHI-minimized prompts, no training, logged</text>
+  <rect x="310" y="488" width="290" height="80" class="box"/>
+  <text x="326" y="512" class="t">Work queue + approvals</text>
+  <text x="326" y="530" class="s">Human in the loop, one click to approve</text>
+  <text x="326" y="546" class="s">Approved: executor writes back to records</text>
+  <rect x="616" y="488" width="282" height="80" class="box"/>
+  <text x="632" y="512" class="t">Language layer (Claude)</text>
+  <text x="632" y="530" class="s">Appeals · patient messages · briefings</text>
+  <text x="632" y="546" class="s">PHI-minimized prompts, no training, logged</text>
 
-  <rect x="310" y="536" width="588" height="74" class="box"/>
-  <text x="326" y="558" class="t">Identity, policy and compliance</text>
-  <text x="326" y="576" class="s">RBAC per location and role · BAA-covered infrastructure · encryption at rest and in transit</text>
-  <text x="326" y="592" class="s">Break-glass access with justification · retention policies · SOC 2 controls</text>
+  <rect x="310" y="584" width="588" height="74" class="box"/>
+  <text x="326" y="606" class="t">Identity, policy and compliance</text>
+  <text x="326" y="624" class="s">RBAC per location and role · BAA-covered infrastructure · encryption at rest and in transit</text>
+  <text x="326" y="640" class="s">Break-glass access with justification · retention policies · SOC 2 controls</text>
 
   <!-- Lane: integrations (934..1216) -->
-  <rect x="934" y="76" width="282" height="550" class="lane"/>
+  <rect x="934" y="76" width="282" height="598" class="lane"/>
   <text x="950" y="98" class="l">INTEGRATIONS · adapters</text>
   <rect x="950" y="112" width="250" height="56" class="box"/><text x="966" y="136" class="t">Clearinghouse and payers</text><text x="966" y="154" class="s">X12 270/271 · 276/277 · 837 · 835</text>
   <rect x="950" y="180" width="250" height="64" class="box"/><text x="966" y="204" class="t">Payer prior-auth APIs</text><text x="966" y="222" class="s">FHIR Da Vinci CRD, DTR, PAS</text><text x="966" y="236" class="s">CMS-0057-F, January 2027</text>
   <rect x="950" y="256" width="250" height="56" class="box"/><text x="966" y="280" class="t">EHR</text><text x="966" y="298" class="s">FHIR R4 read/write · HL7v2 SIU/DFT</text>
   <rect x="950" y="324" width="250" height="56" class="box"/><text x="966" y="348" class="t">Credentialing sources</text><text x="966" y="366" class="s">NPPES · state boards · CAQH · DEA</text>
-  <rect x="950" y="392" width="250" height="56" class="box"/><text x="966" y="416" class="t">Payments and messaging</text><text x="966" y="434" class="s">card-on-file · SMS · email · statements</text>
+  <rect x="950" y="392" width="250" height="64" class="box" stroke="#0071ec"/><text x="966" y="416" class="t">SprintRay cloud</text><text x="966" y="434" class="s">NanoPrint · Pro 2 · Midas status and jobs</text><text x="966" y="448" class="s">resin usage · Foundation / ScanOS scans</text>
+  <rect x="950" y="468" width="250" height="56" class="box"/><text x="966" y="492" class="t">Payments and messaging</text><text x="966" y="510" class="s">card-on-file · SMS · email · statements</text>
 
   <!-- arrows: each starts and ends on a box edge, in the gap between boxes -->
   <path d="M258 140 H310" class="arrow"/>
   <path d="M600 160 H616" class="arrow"/>
   <path d="M757 208 V236" class="arrow"/>
-  <path d="M455 412 V440" class="arrow"/>
-  <path d="M600 480 H616" class="arrow"/>
-  <path d="M310 480 C 284 480, 284 160, 310 160" class="arrow"/>
+  <path d="M455 460 V488" class="arrow"/>
+  <path d="M600 528 H616" class="arrow"/>
+  <path d="M310 528 C 284 528, 284 160, 310 160" class="arrow"/>
   <path d="M898 140 H950" class="arrow"/>
   <path d="M898 284 H950" class="arrow"/>
-  <path d="M898 470 H924 V420 H950" class="arrow"/>
+  <path d="M898 528 H924 V496 H950" class="arrow"/>
+  <path d="M950 424 H898" class="arrow"/>
 </svg>
