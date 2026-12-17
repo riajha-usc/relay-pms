@@ -1,12 +1,12 @@
 # decision.md: Relay, a next-generation practice management system for SprintRay practices
 
-This file records every material design decision behind Relay, what was rejected, what was left out, how AI was used in the process and in the product, and how the work maps to the judging criteria.
+This file records every material design decision behind Relay, what was rejected, what was left out, how AI was used in the process and in the product, and how the work holds up on approach, prioritization, AI leverage, and depth.
 
 Companion documents: [README.md](README.md), [docs/pitch.md](docs/pitch.md), [docs/architecture.md](docs/architecture.md), [docs/technical.md](docs/technical.md).
 
 ---
 
-## 0. The judging criteria, answered directly
+## 0. Four questions, answered directly
 
 ### Problem-solving and approach
 The brief said "next generation of PMS" with complete freedom. The ambiguity was resolved by research, not taste: ten incumbents were compared across small, mid-market and enterprise checklists, and every one already has scheduling, eligibility, claims, a portal and reports. The assumption that a better PMS means more features was rejected. What the 2026 surveys actually show is administrative overload, payer-side AI and preventable denials. So the thesis became: the next PMS is a system of action that works a queue, not a system of record that renders reports. When the brief was sharpened to SprintRay, the same thesis absorbed the hardware: a printer is a schedulable resource, a scan is the start of a claim, and resin usage is a margin signal. Three agents were added without changing the architecture.
@@ -115,7 +115,7 @@ The work ran as five phases. In each, I acted as architect and reviewer: setting
 
 **Phase 4: the SprintRay pivot.** The brief was sharpened mid-build: hardware-aware, production-native, with a business case for SprintRay. I decided the thesis would absorb the hardware rather than be replaced by it (D4): printers, resins, print recipes, scans and CDT codes entered the model; three agents (Print Capacity Planner, Scan to Claim, Resin Inventory) and a Production page were added without changing the architecture, bringing the total to nine. Verification found two more bugs: a random pick evaluated inside a find predicate, and negative resin days-left.
 
-**Phase 5: deployment and documentation.** I chose a neutral Vercel domain for judges, restricted exactly which files leave the machine, kept the API key out of the repo and out of the tool's view, and asked for the decision log to answer the judging criteria directly. Claude wrote the deployment configuration, the server-side draft endpoint and the documents; I reviewed and redirected the wording.
+**Phase 5: deployment and documentation.** I chose a neutral Vercel domain so reviewers need no sign-in, restricted exactly which files leave the machine, kept the API key out of the repo and out of the tool's view, and asked for the decision log to answer the judging criteria directly. Claude wrote the deployment configuration, the server-side draft endpoint and the documents; I reviewed and redirected the wording.
 
 **What AI was not trusted with.** Dollar-impact formulas, denial odds, print recipes and chair-cost assumptions are explicit constants with comments that a reader can argue with. Numbers in the pitch are attributed to sources. No model output decides what to flag or what it is worth.
 
@@ -133,9 +133,9 @@ Guardrails: PHI-minimized prompts, no training on customer data, every model cal
 
 ## 7. What is not done, and what it would change
 
-Ranked by how much it would move a judge's view.
+Ranked by how much each would change a reader's view.
 
-1. **No real integration.** Printer status, resin usage, scans and payer responses are simulated. The adapters are specified, but a judge cannot see live data. This is the largest gap and the first pilot milestone.
+1. **No real integration.** Printer status, resin usage, scans and payer responses are simulated. The adapters are specified, but a reader cannot see live data. This is the largest gap and the first pilot milestone.
 2. **No trained models.** No-show risk and print failure are seeded features, not models. The ranking logic is explicit so that swapping in a model does not change the product.
 3. **No automated tests.** Agents are pure functions and were verified in the browser, but there is no test suite. Unit tests per agent are the cheapest next step.
 4. **Single tenant, no auth, no server.** By design for an explorable demo; the production design is written.
