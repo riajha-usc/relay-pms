@@ -24,6 +24,20 @@ npm run dev
 
 Open http://localhost:5173 and click "Try the loop in one minute" on the Today page.
 
+## The research behind the thesis
+
+Before writing code I compared ten incumbent PMS platforms (athenahealth, AdvancedMD, Tebra, NextGen, eClinicalWorks, DrChrono, Elation, Practice Fusion, RXNT, SimplePractice) across the buyer checklists for small, mid-market and enterprise practices, using SelectHub's "Best Practice Management Software of 2026" review as the starting point. All of them already offer scheduling, eligibility, claims, a portal and reports. Feature parity is table stakes.
+
+What the 2026 evidence says the real problem is:
+
+- **Administrative overload is the workforce crisis.** The February 2026 Edge survey found scheduling and front desk the function most at risk from staffing cuts. Veradigm's March 2026 survey of 360 independent practice leaders found more than half rate administrative workload very or extremely challenging.
+- **Denials are rising and mostly preventable upstream.** MGMA reports the average denial rate up 23 percent since 2016, with prior authorization, eligibility and demographic errors the top causes. More than half of denied claims are never reworked; rework costs about $25 per claim.
+- **Payers already run AI agents.** athenahealth's 2026 analysis: practices that stay manual fall behind as payers automate their side of the claim.
+- **Payer interfaces are becoming machine-readable.** CMS-0057-F requires payer prior-authorization FHIR APIs by January 1, 2027, with 72-hour urgent and 7-day standard decision clocks.
+- **In-house printing changes scheduling.** Once a practice prints crowns, guards and guides chairside, the printer is a contended resource like a chair, and resin is a cost no PMS tracks.
+
+Sources: [Edge survey (BusinessWire)](https://www.businesswire.com/news/home/20260225852559/en), [Veradigm State of Independent Practice 2026](https://veradigm.com/img/resource-veradigm-state-of-independent-practice-2026-wp.pdf), [MGMA on denials](https://www.mgma.com/mgma-stats/6-keys-to-addressing-denials-in-your-medical-practice-s-revenue-cycle), [AAFP on rework cost](https://www.aafp.org/pubs/fpm/issues/2015/0300/p7.html), [athenahealth on payer AI](https://www.athenahealth.com/resources/blog/what-payer-agentic-ai-means-for-practices), [CMS-0057-F fact sheet](https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f).
+
 ## The thesis
 
 Every incumbent PMS already has scheduling, eligibility, claims, a portal and reports. Feature parity is table stakes. What the 2026 research shows instead is administrative overload (front desk and billing are the roles most at risk from staffing cuts), denials that are rising and mostly preventable before the visit, and payers deploying their own AI agents. For a practice that prints crowns, guards and guides in-house, the printer has also become a resource nobody schedules.
