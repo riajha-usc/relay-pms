@@ -88,7 +88,7 @@ The diagram with every component is rendered inside the app under **How It Works
 
 ## Technical overview
 
-- **Stack:** Vite 8, React 19, TypeScript, Tailwind v4, hash routing, no state library. About 90 KB gzipped.
+- **Stack:** Vite 8, React 19, TypeScript, Tailwind v4, hash routing, no state library. Production bundle: 300 KB JS (93 KB gzipped) and 25 KB CSS (6 KB gzipped).
 - **State:** a reducer holds the practice; after every change `runAgents(state)` recomputes the queue, matching prior decisions by title so approvals and dismissals survive. State persists in localStorage and resets with one click.
 - **Data:** a seeded random generator produces the same practice on every load (2 locations, 5 providers, 5 printers, 5 resins, 120 patients, about 5 weeks of visits with CDT procedures, print jobs, scans and claims), dated to the viewer's current day.
 - **AI adapter:** `src/ai/claude.ts` calls a server endpoint (`api/draft.ts`, key held server-side on Vercel) and falls back to a template, labelled as such. Prompts carry only the fields a document needs.

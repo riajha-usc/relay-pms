@@ -11,7 +11,7 @@ Written after deployment. Covers what was built, how it runs, how it was deploye
 | AI drafting | `/api/draft` calls the Claude API with `ANTHROPIC_API_KEY` from the Vercel project's environment (Secret type). The key is never in the repo or the browser. Without it the endpoint returns 503 and the app uses template drafts, labelled as such |
 | Files uploaded | `src/`, `api/`, `public/`, `index.html`, `vite.config.ts`, `package.json`, `package-lock.json`, the tsconfig files and `vercel.json`. `.vercelignore` keeps docs, decision.md, README, `.claude` and local tooling out |
 | Files served | The built `dist/` output (HTML, CSS, JS, `architecture.svg`) and the function |
-| Bundle | ~300 KB JS (~92 KB gzipped), ~22 KB CSS |
+| Bundle | 300 KB JS (93 KB gzipped), 25 KB CSS (6 KB gzipped), measured by `npm run build` |
 
 Deploy (repeatable, after a one-time `npx vercel login`):
 
