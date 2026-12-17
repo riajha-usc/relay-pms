@@ -13,7 +13,7 @@ Written after deployment. Covers what was built, how it runs, how it was deploye
 | Files served | The built `dist/` output (HTML, CSS, JS, `architecture.svg`) and the function |
 | Bundle | ~300 KB JS (~92 KB gzipped), ~22 KB CSS |
 
-Deploy (repeatable, after a one-time `npx vercel login` in your own terminal):
+Deploy (repeatable, after a one-time `npx vercel login`):
 
 ```bash
 npx vercel --prod --yes
